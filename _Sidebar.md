@@ -1,0 +1,244 @@
+[Home](/contiamo/terraform/wiki/Home)
+
+## Terraform Modules
+
+<ul>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/azure‒openai"><b>azure-openai</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/azure‒openai#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/azure‒openai#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/azure‒openai#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/azure‒openai#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/datahub"><b>datahub</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/datahub#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/datahub#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/datahub#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/datahub#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/ecr‒pull‒helper"><b>ecr-pull-helper</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/ecr‒pull‒helper#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/ecr‒pull‒helper#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/ecr‒pull‒helper#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/ecr‒pull‒helper#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/elasticsearch"><b>elasticsearch</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/elasticsearch#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/elasticsearch#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/elasticsearch#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/elasticsearch#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/envoy‒gateway"><b>envoy-gateway</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/envoy‒gateway#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/envoy‒gateway#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/envoy‒gateway#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/envoy‒gateway#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/external‒dns"><b>external-dns</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/external‒dns#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/external‒dns#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/external‒dns#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/external‒dns#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/gateway‒api‒crds"><b>gateway-api-crds</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/github"><b>github</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/github#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/github#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/github#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/github#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/langfuse"><b>langfuse</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/langfuse#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/langfuse#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/langfuse#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/langfuse#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/monitoring"><b>monitoring</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/monitoring#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/monitoring#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/monitoring#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/monitoring#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/mwaa"><b>mwaa</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/mwaa#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/mwaa#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/mwaa#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/mwaa#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/onepass"><b>onepass</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/onepass#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/onepass#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/onepass#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/onepass#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/onepassword‒connect"><b>onepassword-connect</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/onepassword‒connect#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/onepassword‒connect#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/onepassword‒connect#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/onepassword‒connect#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/onepassword‒secret"><b>onepassword-secret</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/onepassword‒secret#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/onepassword‒secret#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/onepassword‒secret#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/onepassword‒secret#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/slack"><b>slack</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/slack#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/slack#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/slack#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/slack#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/tailscale"><b>tailscale</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/tailscale#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/tailscale#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/tailscale#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/tailscale#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/contiamo/terraform/wiki/whitesky"><b>whitesky</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/whitesky#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/whitesky#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/whitesky#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/whitesky#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+</ul>

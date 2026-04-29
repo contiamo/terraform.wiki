@@ -1,0 +1,101 @@
+# Usage
+
+To use this module in your Terraform, refer to the below module example:
+
+```hcl
+module "monitoring" {
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.0.0"
+
+  # See inputs below for additional required parameters
+}
+```
+
+# Attributes
+
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+No requirements.
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_aws"></a> [aws](#provider\_aws) | n/a |
+| <a name="provider_helm"></a> [helm](#provider\_helm) | n/a |
+| <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | n/a |
+
+## Modules
+
+| Name | Source | Version |
+|------|--------|---------|
+| <a name="module_loki_service_account_role"></a> [loki\_service\_account\_role](#module\_loki\_service\_account\_role) | terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts | 6.2.1 |
+
+## Resources
+
+| Name | Type |
+|------|------|
+| [aws_iam_policy.loki_storage_policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
+| [aws_s3_bucket.loki_storage](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket) | resource |
+| [helm_release.blackbox_exporter](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
+| [helm_release.grafana_alloy](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
+| [helm_release.loki](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
+| [helm_release.monitoring](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
+| [kubernetes_config_map_v1.loki_datasource](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/config_map_v1) | resource |
+| [kubernetes_namespace_v1.monitoring](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1) | resource |
+| [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/region) | data source |
+
+## Inputs
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_alert_manager_gateway_parent_ref"></a> [alert\_manager\_gateway\_parent\_ref](#input\_alert\_manager\_gateway\_parent\_ref) | Gateway parentRef for the Alertmanager HTTPRoute (name/namespace/sectionName). | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | n/a | yes |
+| <a name="input_alert_manager_host"></a> [alert\_manager\_host](#input\_alert\_manager\_host) | The host for Alert Manager | `string` | n/a | yes |
+| <a name="input_alert_manager_slack_webhook_url"></a> [alert\_manager\_slack\_webhook\_url](#input\_alert\_manager\_slack\_webhook\_url) | The Slack Webhook URL for Alert Manager | `string` | n/a | yes |
+| <a name="input_grafana_admin_password"></a> [grafana\_admin\_password](#input\_grafana\_admin\_password) | The admin password for Grafana. | `string` | n/a | yes |
+| <a name="input_grafana_admin_user"></a> [grafana\_admin\_user](#input\_grafana\_admin\_user) | The admin user for Grafana. | `string` | n/a | yes |
+| <a name="input_grafana_gateway_parent_ref"></a> [grafana\_gateway\_parent\_ref](#input\_grafana\_gateway\_parent\_ref) | Gateway parentRef for the Grafana HTTPRoute (name/namespace/sectionName). | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | n/a | yes |
+| <a name="input_grafana_host"></a> [grafana\_host](#input\_grafana\_host) | The host for Grafana | `string` | n/a | yes |
+| <a name="input_grafana_pvc_size"></a> [grafana\_pvc\_size](#input\_grafana\_pvc\_size) | The size of the Grafana Persistent Volume Claim. | `string` | n/a | yes |
+| <a name="input_kube_prometheus_version"></a> [kube\_prometheus\_version](#input\_kube\_prometheus\_version) | kube-prometheus-stack Helm chart version. | `string` | n/a | yes |
+| <a name="input_loki_storage_bucket_name"></a> [loki\_storage\_bucket\_name](#input\_loki\_storage\_bucket\_name) | The name of the S3 bucket where Loki will store logs. This bucket will be created by Terraform. | `string` | n/a | yes |
+| <a name="input_loki_version"></a> [loki\_version](#input\_loki\_version) | Loki Helm chart version. | `string` | n/a | yes |
+| <a name="input_alert_manager_slack_webhook_url_web_endpoint_monitoring"></a> [alert\_manager\_slack\_webhook\_url\_web\_endpoint\_monitoring](#input\_alert\_manager\_slack\_webhook\_url\_web\_endpoint\_monitoring) | Slack Webhook URL for the Web Endpoint monitoring (blackbox exporter). Falls back to alert\_manager\_slack\_webhook\_url when empty. | `string` | `""` | no |
+| <a name="input_aws_tags"></a> [aws\_tags](#input\_aws\_tags) | Tags to apply to AWS resources. S3 bucket for Loki storage and IAM role for Loki service account. | `map(string)` | <pre>{<br/>  "ManagedBy": "Terraform"<br/>}</pre> | no |
+| <a name="input_blackbox_exporter"></a> [blackbox\_exporter](#input\_blackbox\_exporter) | Whether to install the Blackbox Exporter | `bool` | `true` | no |
+| <a name="input_blackbox_exporter_version"></a> [blackbox\_exporter\_version](#input\_blackbox\_exporter\_version) | Blackbox exporter version. | `string` | `"9.0.0"` | no |
+| <a name="input_grafana_auto_assign_org_id"></a> [grafana\_auto\_assign\_org\_id](#input\_grafana\_auto\_assign\_org\_id) | Default org ID for new OAuth users. 0 falls back to Grafana's default org (1). | `number` | `0` | no |
+| <a name="input_grafana_extra_dashboard_providers"></a> [grafana\_extra\_dashboard\_providers](#input\_grafana\_extra\_dashboard\_providers) | Additional dashboard providers for multi-org support. Each entry mounts a ConfigMap at /var/lib/grafana/dashboards/<name> and provisions into the specified org. | <pre>list(object({<br/>    name           = string<br/>    org_id         = number<br/>    configmap_name = string<br/>  }))</pre> | `[]` | no |
+| <a name="input_grafana_oauth_api_url"></a> [grafana\_oauth\_api\_url](#input\_grafana\_oauth\_api\_url) | OAuth API / userinfo URL. | `string` | `""` | no |
+| <a name="input_grafana_oauth_auth_url"></a> [grafana\_oauth\_auth\_url](#input\_grafana\_oauth\_auth\_url) | OAuth authorization URL. | `string` | `""` | no |
+| <a name="input_grafana_oauth_auto_login"></a> [grafana\_oauth\_auto\_login](#input\_grafana\_oauth\_auto\_login) | Skip the Grafana login page and redirect directly to the OAuth provider. | `bool` | `false` | no |
+| <a name="input_grafana_oauth_client_id"></a> [grafana\_oauth\_client\_id](#input\_grafana\_oauth\_client\_id) | OAuth client ID. | `string` | `""` | no |
+| <a name="input_grafana_oauth_client_secret"></a> [grafana\_oauth\_client\_secret](#input\_grafana\_oauth\_client\_secret) | OAuth client secret. | `string` | `""` | no |
+| <a name="input_grafana_oauth_enabled"></a> [grafana\_oauth\_enabled](#input\_grafana\_oauth\_enabled) | Enable OAuth authentication for Grafana. | `bool` | `false` | no |
+| <a name="input_grafana_oauth_name"></a> [grafana\_oauth\_name](#input\_grafana\_oauth\_name) | Display name for the OAuth provider (shown on the Grafana login page). | `string` | `"OAuth"` | no |
+| <a name="input_grafana_oauth_role_attribute_path"></a> [grafana\_oauth\_role\_attribute\_path](#input\_grafana\_oauth\_role\_attribute\_path) | JMESPath expression used to resolve the Grafana role from the OAuth userinfo response. | `string` | `""` | no |
+| <a name="input_grafana_oauth_role_attribute_strict"></a> [grafana\_oauth\_role\_attribute\_strict](#input\_grafana\_oauth\_role\_attribute\_strict) | If true, deny login when the Grafana role cannot be extracted via role\_attribute\_path. | `bool` | `false` | no |
+| <a name="input_grafana_oauth_scopes"></a> [grafana\_oauth\_scopes](#input\_grafana\_oauth\_scopes) | OAuth scopes (space-separated). | `string` | `"openid email profile"` | no |
+| <a name="input_grafana_oauth_skip_org_role_sync"></a> [grafana\_oauth\_skip\_org\_role\_sync](#input\_grafana\_oauth\_skip\_org\_role\_sync) | Skip syncing org roles from the OAuth provider on login (preserves manual org assignments). | `bool` | `false` | no |
+| <a name="input_grafana_oauth_token_url"></a> [grafana\_oauth\_token\_url](#input\_grafana\_oauth\_token\_url) | OAuth token URL. | `string` | `""` | no |
+| <a name="input_grafana_oauth_use_refresh_token"></a> [grafana\_oauth\_use\_refresh\_token](#input\_grafana\_oauth\_use\_refresh\_token) | Enable refresh token usage for OAuth. | `bool` | `true` | no |
+| <a name="input_grafana_plugins"></a> [grafana\_plugins](#input\_grafana\_plugins) | List of Grafana plugins to install. | `list(string)` | `[]` | no |
+| <a name="input_grafana_pvc_storage_class"></a> [grafana\_pvc\_storage\_class](#input\_grafana\_pvc\_storage\_class) | StorageClass for the Grafana PVC. Leave empty to use the cluster's default StorageClass. | `string` | `""` | no |
+| <a name="input_loki_storage_bucket_access_key_id"></a> [loki\_storage\_bucket\_access\_key\_id](#input\_loki\_storage\_bucket\_access\_key\_id) | Access key ID for the S3 bucket where Loki stores logs. Used only when target\_cluster != "eks"; EKS deployments authenticate via IRSA. | `string` | `""` | no |
+| <a name="input_loki_storage_bucket_secret_access_key"></a> [loki\_storage\_bucket\_secret\_access\_key](#input\_loki\_storage\_bucket\_secret\_access\_key) | Secret access key for the S3 bucket where Loki stores logs. Used only when target\_cluster != "eks"; EKS deployments authenticate via IRSA. | `string` | `""` | no |
+| <a name="input_loki_storage_class_name"></a> [loki\_storage\_class\_name](#input\_loki\_storage\_class\_name) | StorageClass for Loki PVCs (read/write/backend persistence). Only used when target\_cluster != "eks". | `string` | `"gp2"` | no |
+| <a name="input_oidc_provider_arn"></a> [oidc\_provider\_arn](#input\_oidc\_provider\_arn) | ARN of the OIDC provider for the EKS cluster (IRSA for the Loki service account). Leave empty for non-EKS deployments. | `string` | `""` | no |
+| <a name="input_target_cluster"></a> [target\_cluster](#input\_target\_cluster) | Target cluster type. 'eks' uses IRSA for Loki bucket access; any other value provisions Loki with static AWS credentials and a PVC-backed storage class. | `string` | `"eks"` | no |
+| <a name="input_target_namespace"></a> [target\_namespace](#input\_target\_namespace) | The namespace where the monitoring stack will be deployed. | `string` | `"monitoring"` | no |
+
+## Outputs
+
+No outputs.
+
+<!-- END_TF_DOCS -->
+
+# Changelog
+
+## `v1.0.0` (2026-04-29)
+
+- :twisted_rightwards_arrows:**[PR #63](https://github.com/contiamo/terraform/pull/63)** - feat!: switch to per-module releases via terraform-module-releaser
