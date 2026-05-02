@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "envoy_gateway" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.1.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.1.1"
 
   # See inputs below for additional required parameters
 }
@@ -77,6 +77,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.1` (2026-05-02)
+
+- :twisted_rightwards_arrows:**[PR #66](https://github.com/contiamo/terraform/pull/66)** - fix(envoy-gateway): server-side apply for dashboards ConfigMap (256 KiB cap)
+- fix(envoy-gateway): use server-side apply for the dashboards ConfigMap<br><br>The 5 vendored Grafana dashboards total ~237 KB. The kubectl provider's<br>default client-side apply path stores the entire rendered object in the<br>`kubectl.kubernetes.io/last-applied-configuration` annotation, which<br>exceeds the kube-apiserver's 256 KiB per-object annotation cap and the<br>ConfigMap is rejected with:<br><br>  ConfigMap "envoy-gateway-grafana-dashboards" is invalid:<br>  metadata.annotations: Too long: may not be more than 262144 bytes<br><br>Server-side apply records ownership in metadata.managedFields instead,<br>which has no equivalent size limit.<br><br>force_conflicts is set so subsequent applies cleanly overwrite the<br>managed-by-Helm field manager that the upstream addons chart pattern<br>might claim if anyone ever installs the chart in parallel.
 
 ## `v1.1.0` (2026-05-02)
 
