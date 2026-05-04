@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "gateway_api_crds" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=gateway-api-crds/v1.0.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=gateway-api-crds/v1.0.1"
 
   # See inputs below for additional required parameters
 }
@@ -34,7 +34,6 @@ No modules.
 | Name | Type |
 |------|------|
 | [kubectl_manifest.gateway_api_crds](https://registry.terraform.io/providers/alekc/kubectl/latest/docs/resources/manifest) | resource |
-| [kubectl_file_documents.gateway_api_crds](https://registry.terraform.io/providers/alekc/kubectl/latest/docs/data-sources/file_documents) | data source |
 
 ## Inputs
 
@@ -51,6 +50,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.1` (2026-05-04)
+
+- :twisted_rightwards_arrows:**[PR #68](https://github.com/contiamo/terraform/pull/68)** - refactor(gateway-api-crds): parse standard-install.yaml in pure HCL
+- refactor(gateway-api-crds): parse standard-install.yaml in pure HCL<br><br>Replaces the `data.kubectl_file_documents` data source with native<br>`split` + `yamldecode` parsing of the multi-doc YAML. The data source<br>is flagged as deferred-read by the alekc/kubectl provider — its output<br>is `(known after apply)`, which forces every consuming `kubectl_manifest`<br>to plan as "update in-place" with `yaml_body = (known after apply)`<br>on every run. This module's 10 manifests have been showing the same<br>spurious diff on every consumer's plan since the module was created.<br><br>The new local `crd_map` is fully computed at plan time, so `yaml_body`<br>is plan-time-known and TF can prove the diff is empty when the input<br>file is unchanged.<br><br>Changes:<br>* `main.tf` — `split("\n---\n", file(...))` → filter via `can(yamldecode(...))`<br>  and `try(...kind, null)` to skip the leading license-comment chunk →<br>  build a map keyed by `<kind>/<metadata.name>` so the<br>  ValidatingAdmissionPolicy + ValidatingAdmissionPolicyBinding pair<br>  (which share the name `safe-upgrades.gateway.networking.k8s.io`)<br>  don't collide.<br>* `locals.tf` — deleted. The hand-curated `version_to_crds_map` was a<br>  workaround for `kubectl_file_documents` being deferred-read; no longer<br>  needed.<br>* `migrations.tf` — new. Ten `moved {}` blocks redirect existing state<br>  from the API-path keys (e.g.<br>  `/apis/apiextensions.k8s.io/v1/customresourcedefinitions/httproutes...`)<br>  to the new `<kind>/<metadata.name>` keys (e.g.<br>  `CustomResourceDefinition/httproutes...`).<br>* `scripts/update-crds.sh` — dropped the `yq` key-extraction step and<br>  the `locals.tf` mutation logic. New CRDs in a future version bump<br>  appear automatically as new for_each entries; removed CRDs disappear<br>  cleanly. Script collapsed from ~110 lines to ~50.<br>* `README.md` — replaced the manual "add a new version" steps with a<br>  pointer to the script.<br><br>Caller-side migration:<br><br>The first apply after this lands rewrites `yaml_body` once on each of<br>the 10 manifests — the upstream YAML and `yamlencode(yamldecode(...))`<br>produce semantically identical but textually different YAML (canonical<br>form vs upstream's hand-formatted form). K8s SSA sees no spec changes,<br>just rewrites the `kubectl.kubernetes.io/last-applied-configuration`<br>annotation. Subsequent plans are clean — state holds the canonical<br>yaml_body, code re-derives the same canonical yaml_body, no diff.<br><br>Verified against `Contiamo/eks-cluster` via local plan: 10 moves<br>resolve, 10 in-place updates of yaml_body only, 0 destroys.<br><br>Refs:<br>* hashicorp/terraform#29484 — the deferred-read root cause<br>* opentofu/opentofu#2464 — equivalent in OpenTofu
 
 ## `v1.0.0` (2026-04-29)
 
