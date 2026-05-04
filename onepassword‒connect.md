@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "onepassword_connect" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=onepassword-connect/v1.0.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=onepassword-connect/v1.0.1"
 
   # See inputs below for additional required parameters
 }
@@ -40,7 +40,6 @@ No modules.
 | [kubectl_manifest.httproute](https://registry.terraform.io/providers/alekc/kubectl/latest/docs/resources/manifest) | resource |
 | [kubectl_manifest.onepassword_crds](https://registry.terraform.io/providers/alekc/kubectl/latest/docs/resources/manifest) | resource |
 | [terraform_data.onepassword_crds_version_check](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
-| [kubectl_file_documents.onepassword_crds](https://registry.terraform.io/providers/alekc/kubectl/latest/docs/data-sources/file_documents) | data source |
 
 ## Inputs
 
@@ -74,6 +73,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.1` (2026-05-04)
+
+- :twisted_rightwards_arrows:**[PR #70](https://github.com/contiamo/terraform/pull/70)** - refactor(onepassword-connect): parse onepassword-crd YAML in pure HCL
+- refactor(onepassword-connect): parse onepassword-crd YAML in pure HCL<br><br>Replaces the `data.kubectl_file_documents` data source with native<br>`split` + `yamldecode` parsing. The data source is flagged as<br>deferred-read by the alekc/kubectl provider — its output is<br>`(known after apply)`, which forces the consuming `kubectl_manifest`<br>to plan as "update in-place" with `yaml_body = (known after apply)`<br>on every run. This module's single CRD has been showing the same<br>spurious diff on every consumer's plan.<br><br>Same pattern as the v2 refactors of `gateway-api-crds` (PR #68) and<br>`envoy-gateway` (PR #69). Independent of both — can land in any<br>order.<br><br>Changes:<br>* `main.tf` — `split("\n---\n", file(...))` → filter via `can(yamldecode(...))`<br>  and `try(...kind, null)` → build a map keyed by `<kind>/<metadata.name>`.<br>  Replaces the `contains(keys(local.chart_version_to_crds_map), ...)`<br>  precondition with `fileexists(...)`.<br>* `locals.tf` — deleted. No longer needed.<br>* `migrations.tf` — new. Single `moved {}` block redirects state from<br>  the old API-path key to the new `<kind>/<metadata.name>` key.<br>* `scripts/update-onepassword-crds.sh` — dropped the `yq` key-extraction<br>  step and the `locals.tf` mutation logic.<br><br>Caller-side migration: same shape as gateway-api-crds v2 — first apply<br>rewrites `yaml_body` once on the OnePasswordItem CRD (canonical YAML<br>form vs upstream's hand-formatted form). K8s SSA sees no spec changes.<br>Subsequent plans are clean.<br><br>Verified against `Contiamo/eks-cluster` via local plan: 1 move resolves,<br>1 in-place update of yaml_body only, 0 destroys.
 
 ## `v1.0.0` (2026-04-29)
 

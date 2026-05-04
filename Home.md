@@ -20,7 +20,7 @@ providing an overview of their functionality and the latest versions.
 | [monitoring](/contiamo/terraform/wiki/monitoring) | v1.0.0 |
 | [mwaa](/contiamo/terraform/wiki/mwaa) | v1.0.0 |
 | [onepass](/contiamo/terraform/wiki/onepass) | v1.0.0 |
-| [onepassword-connect](/contiamo/terraform/wiki/onepassword‒connect) | v1.0.0 |
+| [onepassword-connect](/contiamo/terraform/wiki/onepassword‒connect) | v1.0.1 |
 | [onepassword-secret](/contiamo/terraform/wiki/onepassword‒secret) | v1.0.0 |
 | [slack](/contiamo/terraform/wiki/slack) | v1.0.0 |
 | [tailscale](/contiamo/terraform/wiki/tailscale) | v1.0.0 |

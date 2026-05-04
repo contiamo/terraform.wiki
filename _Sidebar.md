@@ -195,6 +195,7 @@
         <li><a href="/contiamo/terraform/wiki/onepassword‒connect#attributes">Attributes</a></li>
         <li><a href="/contiamo/terraform/wiki/onepassword‒connect#changelog">Changelog</a>
           <ul>
+               <li><a href="/contiamo/terraform/wiki/onepassword‒connect#v101-2026-05-04">v1.0.1 (2026-05-04)</a></li>
                <li><a href="/contiamo/terraform/wiki/onepassword‒connect#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
           </ul>
         </li>
