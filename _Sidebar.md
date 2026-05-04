@@ -119,6 +119,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/contiamo/terraform/wiki/karpenter"><b>karpenter</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/karpenter#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/karpenter#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/karpenter#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/karpenter#v100-2026-05-04">v1.0.0 (2026-05-04)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/contiamo/terraform/wiki/langfuse"><b>langfuse</b></a></summary>
       <ul>
         <li><a href="/contiamo/terraform/wiki/langfuse#usage">Usage</a></li>
