@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "envoy_gateway" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.1.1"
+  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.1.2"
 
   # See inputs below for additional required parameters
 }
@@ -46,7 +46,6 @@ No modules.
 | [kubectl_manifest.grafana_dashboards](https://registry.terraform.io/providers/alekc/kubectl/latest/docs/resources/manifest) | resource |
 | [kubectl_manifest.httproute_redirect](https://registry.terraform.io/providers/alekc/kubectl/latest/docs/resources/manifest) | resource |
 | [terraform_data.envoy_gateway_crds_version_check](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
-| [kubectl_file_documents.envoy_gateway_crds](https://registry.terraform.io/providers/alekc/kubectl/latest/docs/data-sources/file_documents) | data source |
 
 ## Inputs
 
@@ -77,6 +76,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.2` (2026-05-04)
+
+- :twisted_rightwards_arrows:**[PR #69](https://github.com/contiamo/terraform/pull/69)** - refactor(envoy-gateway): parse envoy-crds YAML in pure HCL
+- refactor(envoy-gateway): parse envoy-crds YAML in pure HCL<br><br>Replaces the `data.kubectl_file_documents` data source with native<br>`split` + `yamldecode` parsing of the multi-doc YAML. The data source<br>is flagged as deferred-read by the alekc/kubectl provider — its output<br>is `(known after apply)`, which forces every consuming `kubectl_manifest`<br>to plan as "update in-place" with `yaml_body = (known after apply)`<br>on every run. This module's 8 envoy-gateway CRDs have been showing the<br>same spurious diff on every consumer's plan.<br><br>Same pattern as the v2 refactor of `gateway-api-crds` — see PR #68.<br><br>Changes:<br>* `main.tf` — `split("\n---\n", file(...))` → filter via `can(yamldecode(...))`<br>  and `try(...kind, null)` → build a map keyed by `<kind>/<metadata.name>`.<br>  Replaces the `contains(keys(local.chart_version_to_envoy_crds_map), ...)`<br>  precondition with `fileexists(...)` since the version map is gone.<br>* `locals.tf` — deleted. The hand-curated `chart_version_to_envoy_crds_map`<br>  was a workaround for `kubectl_file_documents` being deferred-read; no<br>  longer needed.<br>* `migrations.tf` — new. 8 `moved {}` blocks redirect existing state from<br>  the old API-path keys to the new `<kind>/<metadata.name>` keys.<br>* `scripts/update-envoy-crds.sh` — dropped the `yq` key-extraction step<br>  and the `locals.tf` mutation logic. New CRDs in a future version bump<br>  appear automatically as new for_each entries; removed CRDs disappear<br>  cleanly.<br><br>Caller-side migration: same shape as gateway-api-crds v2 — first apply<br>rewrites `yaml_body` once on each of the 8 manifests (canonical YAML<br>form vs upstream's hand-formatted form). K8s SSA sees no spec changes,<br>just rewrites the `kubectl.kubernetes.io/last-applied-configuration`<br>annotation. Subsequent plans are clean.<br><br>Verified against `Contiamo/eks-cluster` via local plan: 8 moves resolve,<br>8 in-place updates of yaml_body only, 0 destroys.
 
 ## `v1.1.1` (2026-05-02)
 
