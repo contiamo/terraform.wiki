@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "karpenter" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=karpenter/v1.0.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=karpenter/v1.1.1"
 
   # See inputs below for additional required parameters
 }
@@ -49,7 +49,7 @@ No modules.
 | <a name="input_cluster_name"></a> [cluster\_name](#input\_cluster\_name) | EKS cluster name (passed to the controller as `settings.clusterName`). | `string` | n/a | yes |
 | <a name="input_interruption_queue"></a> [interruption\_queue](#input\_interruption\_queue) | SQS queue name for spot interruption notices (passed as `settings.interruptionQueue`). Typically `module.karpenter.queue_name` from terraform-aws-modules/eks/aws/modules/karpenter. | `string` | n/a | yes |
 | <a name="input_service_account_role_arn"></a> [service\_account\_role\_arn](#input\_service\_account\_role\_arn) | IRSA role ARN annotated on the controller's ServiceAccount (`eks.amazonaws.com/role-arn`). | `string` | n/a | yes |
-| <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | Karpenter version. Drives the controller chart, the four CRDs, and the<br/>image tag bundled in the chart. Named `chart_version` (not `version`)<br/>because Terraform reserves `version` as a module-block meta-argument.<br/><br/>Must be one of the versions tracked in locals.tf (`supported_versions`).<br/>New versions are added automatically by the daily update-karpenter<br/>workflow, or manually via:<br/>  ./karpenter/scripts/update-karpenter.sh <new-version><br/><br/>See: https://github.com/aws/karpenter-provider-aws/releases | `string` | `"1.12.0"` | no |
+| <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | Karpenter version. Drives the controller chart, the four CRDs, and the<br/>image tag bundled in the chart. Named `chart_version` (not `version`)<br/>because Terraform reserves `version` as a module-block meta-argument.<br/><br/>Must be one of the versions tracked in locals.tf (`supported_versions`).<br/>New versions are added automatically by the daily update-karpenter<br/>workflow, or manually via:<br/>  ./karpenter/scripts/update-karpenter.sh <new-version><br/><br/>See: https://github.com/aws/karpenter-provider-aws/releases | `string` | `"1.12.1"` | no |
 | <a name="input_extra_values"></a> [extra\_values](#input\_extra\_values) | Additional Helm values merged into the rendered values. Use for cluster-specific tweaks not exposed as first-class variables. | `any` | `{}` | no |
 | <a name="input_namespace"></a> [namespace](#input\_namespace) | Kubernetes namespace for the Karpenter controller. The chart's defaults assume `karpenter`; override only when bootstrapping a non-standard cluster. | `string` | `"karpenter"` | no |
 | <a name="input_release_name"></a> [release\_name](#input\_release\_name) | Helm release name for the Karpenter controller. Default `karpenter` matches the chart's documented install. | `string` | `"karpenter"` | no |
@@ -68,6 +68,15 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.1` (2026-05-19)
+
+- :twisted_rightwards_arrows:**[PR #75](https://github.com/contiamo/terraform/pull/75)** - fix(karpenter): restore closing bracket in locals.tf and fix update script
+- fix(karpenter): restore closing bracket in locals.tf and fix update script<br><br>The 1.12.1 bump committed in 03f74fe replaced the closing `]` of<br>`supported_versions` with an ETX control character (0x03), leaving an<br>unparseable locals.tf and breaking every consumer (e.g. project-ops#820)<br>that pulls this module.<br><br>The root cause is in scripts/update-karpenter.sh: the `re.sub` replacement<br>string concatenates a raw string with non-raw fragments, so the `\3`<br>backreference is interpreted as Python's octal escape for 0x03 instead of<br>"group 3" (the literal `]`). Concatenating raw `\1` and `\3` markers as<br>raw strings keeps both backreferences intact.
+
+## `v1.1.0` (2026-05-12)
+
+- :twisted_rightwards_arrows:**[PR #72](https://github.com/contiamo/terraform/pull/72)** - feat(karpenter): add Karpenter 1.12.1
 
 ## `v1.0.0` (2026-05-04)
 

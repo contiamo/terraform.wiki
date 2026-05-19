@@ -11,11 +11,11 @@ providing an overview of their functionality and the latest versions.
 | [datahub](/contiamo/terraform/wiki/datahub) | v1.0.0 |
 | [ecr-pull-helper](/contiamo/terraform/wiki/ecr‒pull‒helper) | v1.0.0 |
 | [elasticsearch](/contiamo/terraform/wiki/elasticsearch) | v1.0.0 |
-| [envoy-gateway](/contiamo/terraform/wiki/envoy‒gateway) | v1.1.2 |
+| [envoy-gateway](/contiamo/terraform/wiki/envoy‒gateway) | v1.4.0 |
 | [external-dns](/contiamo/terraform/wiki/external‒dns) | v1.0.0 |
 | [gateway-api-crds](/contiamo/terraform/wiki/gateway‒api‒crds) | v1.0.1 |
 | [github](/contiamo/terraform/wiki/github) | v1.0.0 |
-| [karpenter](/contiamo/terraform/wiki/karpenter) | v1.0.0 |
+| [karpenter](/contiamo/terraform/wiki/karpenter) | v1.1.1 |
 | [langfuse](/contiamo/terraform/wiki/langfuse) | v1.0.0 |
 | [monitoring](/contiamo/terraform/wiki/monitoring) | v1.0.0 |
 | [mwaa](/contiamo/terraform/wiki/mwaa) | v1.0.0 |
