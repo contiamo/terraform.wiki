@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "envoy_gateway" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.5.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.5.1"
 
   # See inputs below for additional required parameters
 }
@@ -76,6 +76,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.5.1` (2026-05-20)
+
+- :twisted_rightwards_arrows:**[PR #77](https://github.com/contiamo/terraform/pull/77)** - fix(envoy-gateway): avoid tuple-length mismatch in Gateway listeners ternary
+- fix(envoy-gateway): avoid tuple-length mismatch in Gateway listeners ternary<br><br>The v1.5.0 ListenerSet-only branch used a ternary<br>  `length(...) > 0 ? concat([...], [...]) : [{anchor}]`<br>whose two arms statically inferred to tuples of different lengths<br>(2 vs 1) for callers whose `listeners` is a 1-element list — i.e.<br>every existing consumer (Contiamo EKS, OTC, dataplatform, ...).<br>OpenTofu 1.12+'s stricter type checker rejects that with:<br><br>  Error: Inconsistent conditional result types<br>  The true and false result expressions must have consistent types.<br>  The 'true' tuple has length 2, but the 'false' tuple has length 1.<br><br>The vonovia-voicebot caller dodged the bug because its<br>`listeners = []` came from the variable's `optional()` default,<br>which Tofu types as a list rather than a tuple.<br><br>Fix: drop the ternary entirely. Build `listeners` as a single<br>`concat()` of three for-comprehensions — HTTP, HTTPS, and the<br>anchor — where the anchor arm uses `range(length == 0 ? 1 : 0)`<br>so it iterates 0 or 1 times. The result is always a list(object),<br>no tuple inference, no length mismatch.<br><br>Effective behaviour is unchanged for all callers:<br>- listeners non-empty -> HTTP + HTTPS only (anchor arm empty)<br>- listeners empty     -> anchor only (HTTP + HTTPS arms empty)
 
 ## `v1.5.0` (2026-05-20)
 
