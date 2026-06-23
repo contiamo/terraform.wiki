@@ -47,6 +47,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/contiamo/terraform/wiki/eks‒external‒dns"><b>eks-external-dns</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/eks‒external‒dns#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/eks‒external‒dns#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/eks‒external‒dns#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/eks‒external‒dns#v100-2026-06-23">v1.0.0 (2026-06-23)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/contiamo/terraform/wiki/elasticsearch"><b>elasticsearch</b></a></summary>
       <ul>
         <li><a href="/contiamo/terraform/wiki/elasticsearch#usage">Usage</a></li>
