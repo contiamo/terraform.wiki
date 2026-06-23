@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "external_dns" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=external-dns/v1.0.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=external-dns/v1.0.1"
 
   # See inputs below for additional required parameters
 }
@@ -36,7 +36,7 @@ No requirements.
 | Name | Type |
 |------|------|
 | [aws_iam_policy.policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
-| [helm_release.property_validation](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
+| [helm_release.external_dns](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [kubernetes_service_account_v1.external_dns](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/service_account_v1) | resource |
 
 ## Inputs
@@ -57,6 +57,11 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.1` (2026-06-23)
+
+- :twisted_rightwards_arrows:**[PR #84](https://github.com/contiamo/terraform/pull/84)** - docs(external-dns): fix README title and typo
+- docs(external-dns): add comment describing IAM policy resource
 
 ## `v1.0.0` (2026-04-29)
 
