@@ -99,6 +99,7 @@
         <li><a href="/contiamo/terraform/wiki/external‒dns#attributes">Attributes</a></li>
         <li><a href="/contiamo/terraform/wiki/external‒dns#changelog">Changelog</a>
           <ul>
+               <li><a href="/contiamo/terraform/wiki/external‒dns#v200-2026-06-23">v2.0.0 (2026-06-23)</a></li>
                <li><a href="/contiamo/terraform/wiki/external‒dns#v101-2026-06-23">v1.0.1 (2026-06-23)</a></li>
                <li><a href="/contiamo/terraform/wiki/external‒dns#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
           </ul>
