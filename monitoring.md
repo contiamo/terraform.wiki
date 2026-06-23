@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.0.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.0.1"
 
   # See inputs below for additional required parameters
 }
@@ -95,6 +95,11 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.1` (2026-06-23)
+
+- :twisted_rightwards_arrows:**[PR #82](https://github.com/contiamo/terraform/pull/82)** - fix(monitoring): use data.aws_region.current.region (not deprecated .id)
+- fix(monitoring): use data.aws_region.current.region (not .id)<br><br>The loki helm_release sourced LOKI_BUCKET_AWS_REGION from<br>data.aws_region.current.id, which the AWS provider v6 deprecated<br>("Use 'region' instead. This attribute will be removed in a future<br>version of the provider"). Consumers (Contiamo EKS + OTC monitoring)<br>see a "Value derived from a deprecated source" warning on every plan.<br><br>Switch to data.aws_region.current.region. The two attributes return<br>the same value, so this is a no-op for the rendered loki values — no<br>diff on the helm_release, just the warning cleared.<br><br>Verified against contiamo-eks via a local plan with the module pinned<br>to this branch's working tree: the aws_region deprecation warning is<br>gone and helm_release.loki shows no value change.
 
 ## `v1.0.0` (2026-04-29)
 
