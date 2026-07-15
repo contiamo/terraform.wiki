@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "gateway_api_crds" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=gateway-api-crds/v1.0.1"
+  source = "git::https://github.com/contiamo/terraform.git?ref=gateway-api-crds/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -39,7 +39,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_crd_version"></a> [crd\_version](#input\_crd\_version) | Gateway API CRD version to install (must have a matching file at crds/<version>-standard-install.yaml) | `string` | `"v1.5.1"` | no |
+| <a name="input_crd_version"></a> [crd\_version](#input\_crd\_version) | Gateway API CRD version to install (must have a matching file at crds/<version>-standard-install.yaml) | `string` | `"v1.6.0"` | no |
 
 ## Outputs
 
@@ -50,6 +50,10 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-07-15)
+
+- :twisted_rightwards_arrows:**[PR #86](https://github.com/contiamo/terraform/pull/86)** - feat(gateway-api-crds): add CRDs v1.6.0
 
 ## `v1.0.1` (2026-05-04)
 

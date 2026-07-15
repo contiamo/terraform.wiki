@@ -14,7 +14,7 @@ providing an overview of their functionality and the latest versions.
 | [elasticsearch](/contiamo/terraform/wiki/elasticsearch) | v1.0.0 |
 | [envoy-gateway](/contiamo/terraform/wiki/envoy‒gateway) | v1.7.0 |
 | [external-dns](/contiamo/terraform/wiki/external‒dns) | v2.0.0 |
-| [gateway-api-crds](/contiamo/terraform/wiki/gateway‒api‒crds) | v1.0.1 |
+| [gateway-api-crds](/contiamo/terraform/wiki/gateway‒api‒crds) | v1.1.0 |
 | [github](/contiamo/terraform/wiki/github) | v1.0.0 |
 | [karpenter](/contiamo/terraform/wiki/karpenter) | v1.2.0 |
 | [langfuse](/contiamo/terraform/wiki/langfuse) | v1.0.0 |
