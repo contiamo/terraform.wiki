@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.1"
 
   # See inputs below for additional required parameters
 }
@@ -100,6 +100,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.1` (2026-08-27)
+
+- :twisted_rightwards_arrows:**[PR #94](https://github.com/contiamo/terraform/pull/94)** - fix(monitoring): set Loki replication_factor to 1 on non-EKS clusters
+- fix(monitoring): set Loki replication_factor to 1 on non-EKS clusters<br><br>The non-EKS values template pins write.replicas: 2 while leaving the chart's<br>replication_factor at 3. Loki's ring write quorum is floor(RF/2)+1, so the<br>quorum is 2 and there is no headroom: every rolling restart or node drain<br>takes one ingester out, leaves a single live replica, and writes fail with<br><br>  at least 2 live replicas required<br><br>losing logs for that window. Observed on Contiamo OTC CCE during the Loki<br>7.3.0 upgrade, where the canary logged exactly that while the write pods<br>cycled.<br><br>replication_factor: 1 makes the quorum 1, so writes survive one ingester<br>being away.<br><br>Two alternatives were rejected:<br><br>  * replication_factor: 2 does not help. floor(2/2)+1 is still 2, so it also<br>    requires both replicas up.<br>  * write.replicas: 3 does not work on a two-node cluster. The chart applies<br>    HARD pod anti-affinity to the write component<br>    (requiredDuringSchedulingIgnoredDuringExecution, topologyKey<br>    kubernetes.io/hostname), so the third pod is unschedulable. On OTC the<br>    cluster autoscaler is configured with scale-up-unscheduled-pod-enabled and<br>    max-nodes-total: 3, so it would provision an extra node to satisfy it --<br>    the opposite of what CON-2763 is trying to achieve.<br><br>Trade-off accepted: each log line is held by one ingester rather than<br>replicated. A graceful drain flushes on shutdown and the WAL on the PVC covers<br>restart, so the exposure is an ungraceful loss of an ingester holding<br>unflushed chunks. Acceptable for internal observability.<br><br>EKS is deliberately untouched and needs no equivalent change: its template<br>never overrode replicas, so it inherits the chart default of 3, which already<br>matches replication_factor: 3 and tolerates losing one ingester. Verified by<br>rendering the EKS template before and after -- byte-identical.<br><br>Verified the non-EKS rendered diff is four lines: replication_factor 3 -> 1<br>plus three checksum/config annotations. loki.commonConfig is merged rather<br>than replaced, so path_prefix: /var/loki is retained.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#94 -->
 
 ## `v1.1.0` (2026-08-27)
 
