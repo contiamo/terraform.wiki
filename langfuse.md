@@ -51,16 +51,16 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_admin_email"></a> [admin\_email](#input\_admin\_email) | The email address for the initial admin user | `string` | n/a | yes |
-| <a name="input_langfuse_host"></a> [langfuse\_host](#input\_langfuse\_host) | The hostname for Langfuse ingress (e.g., langfuse.example.com) | `string` | n/a | yes |
-| <a name="input_org_id"></a> [org\_id](#input\_org\_id) | The organisation ID for Langfuse initialisation | `string` | n/a | yes |
-| <a name="input_org_name"></a> [org\_name](#input\_org\_name) | The organisation name for Langfuse initialisation | `string` | n/a | yes |
-| <a name="input_project_id"></a> [project\_id](#input\_project\_id) | The project ID for Langfuse initialisation | `string` | n/a | yes |
-| <a name="input_project_name"></a> [project\_name](#input\_project\_name) | The project name for Langfuse initialisation | `string` | n/a | yes |
 | <a name="input_cert_manager_cluster_issuer"></a> [cert\_manager\_cluster\_issuer](#input\_cert\_manager\_cluster\_issuer) | The cert-manager ClusterIssuer to use for TLS certificates | `string` | `"letsencrypt-production"` | no |
 | <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | The version of the Langfuse Helm chart to deploy | `string` | `"1.0.0"` | no |
 | <a name="input_clickhouse_volume_size"></a> [clickhouse\_volume\_size](#input\_clickhouse\_volume\_size) | Storage size for ClickHouse persistent volume | `string` | `"50Gi"` | no |
 | <a name="input_ingress_class_name"></a> [ingress\_class\_name](#input\_ingress\_class\_name) | The Ingress class name to use for Langfuse ingress | `string` | `"nginx"` | no |
+| <a name="input_langfuse_host"></a> [langfuse\_host](#input\_langfuse\_host) | The hostname for Langfuse ingress (e.g., langfuse.example.com) | `string` | n/a | yes |
 | <a name="input_langfuse_namespace"></a> [langfuse\_namespace](#input\_langfuse\_namespace) | The Kubernetes namespace where Langfuse will be deployed | `string` | `"langfuse"` | no |
+| <a name="input_org_id"></a> [org\_id](#input\_org\_id) | The organisation ID for Langfuse initialisation | `string` | n/a | yes |
+| <a name="input_org_name"></a> [org\_name](#input\_org\_name) | The organisation name for Langfuse initialisation | `string` | n/a | yes |
+| <a name="input_project_id"></a> [project\_id](#input\_project\_id) | The project ID for Langfuse initialisation | `string` | n/a | yes |
+| <a name="input_project_name"></a> [project\_name](#input\_project\_name) | The project name for Langfuse initialisation | `string` | n/a | yes |
 | <a name="input_s3_volume_size"></a> [s3\_volume\_size](#input\_s3\_volume\_size) | Storage size for S3/MinIO persistent volume | `string` | `"50Gi"` | no |
 
 ## Outputs

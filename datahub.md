@@ -48,8 +48,8 @@ No modules.
 |------|-------------|------|---------|:--------:|
 | <a name="input_api_ingress_host"></a> [api\_ingress\_host](#input\_api\_ingress\_host) | Datahub API ingress host | `any` | n/a | yes |
 | <a name="input_datahub_namespace"></a> [datahub\_namespace](#input\_datahub\_namespace) | Datahub namespace | `any` | n/a | yes |
-| <a name="input_ui_ingress_host"></a> [ui\_ingress\_host](#input\_ui\_ingress\_host) | Datahub frontend ingress host | `any` | n/a | yes |
 | <a name="input_ingress_class"></a> [ingress\_class](#input\_ingress\_class) | Ingress class | `string` | `"nginx"` | no |
+| <a name="input_ui_ingress_host"></a> [ui\_ingress\_host](#input\_ui\_ingress\_host) | Datahub frontend ingress host | `any` | n/a | yes |
 
 ## Outputs
 

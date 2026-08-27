@@ -45,11 +45,11 @@ No requirements.
 |------|-------------|------|---------|:--------:|
 | <a name="input_aws_region"></a> [aws\_region](#input\_aws\_region) | n/a | `string` | n/a | yes |
 | <a name="input_aws_route53_domain"></a> [aws\_route53\_domain](#input\_aws\_route53\_domain) | Domain to use with EKS External DNS addon | `string` | n/a | yes |
+| <a name="input_helm_chart_version"></a> [helm\_chart\_version](#input\_helm\_chart\_version) | Version of the kubernetes-sigs external-dns Helm chart (https://kubernetes-sigs.github.io/external-dns). Chart 1.21.1 ships external-dns app v0.21.0. | `string` | `"1.21.1"` | no |
 | <a name="input_hosted_zone_id"></a> [hosted\_zone\_id](#input\_hosted\_zone\_id) | Hosted zone ID | `string` | n/a | yes |
 | <a name="input_k8s_namespace"></a> [k8s\_namespace](#input\_k8s\_namespace) | K8S namespace | `string` | n/a | yes |
-| <a name="input_provider_arn"></a> [provider\_arn](#input\_provider\_arn) | OIDC provider ARN | `string` | n/a | yes |
-| <a name="input_helm_chart_version"></a> [helm\_chart\_version](#input\_helm\_chart\_version) | Version of the kubernetes-sigs external-dns Helm chart (https://kubernetes-sigs.github.io/external-dns). Chart 1.21.1 ships external-dns app v0.21.0. | `string` | `"1.21.1"` | no |
 | <a name="input_project_name"></a> [project\_name](#input\_project\_name) | Project name. All the resources will be given this name | `string` | `"external-dns"` | no |
+| <a name="input_provider_arn"></a> [provider\_arn](#input\_provider\_arn) | OIDC provider ARN | `string` | n/a | yes |
 
 ## Outputs
 

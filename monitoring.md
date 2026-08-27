@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.0.1"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -52,20 +52,16 @@ No requirements.
 | <a name="input_alert_manager_gateway_parent_ref"></a> [alert\_manager\_gateway\_parent\_ref](#input\_alert\_manager\_gateway\_parent\_ref) | Gateway parentRef for the Alertmanager HTTPRoute (name/namespace/sectionName). | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | n/a | yes |
 | <a name="input_alert_manager_host"></a> [alert\_manager\_host](#input\_alert\_manager\_host) | The host for Alert Manager | `string` | n/a | yes |
 | <a name="input_alert_manager_slack_webhook_url"></a> [alert\_manager\_slack\_webhook\_url](#input\_alert\_manager\_slack\_webhook\_url) | The Slack Webhook URL for Alert Manager | `string` | n/a | yes |
-| <a name="input_grafana_admin_password"></a> [grafana\_admin\_password](#input\_grafana\_admin\_password) | The admin password for Grafana. | `string` | n/a | yes |
-| <a name="input_grafana_admin_user"></a> [grafana\_admin\_user](#input\_grafana\_admin\_user) | The admin user for Grafana. | `string` | n/a | yes |
-| <a name="input_grafana_gateway_parent_ref"></a> [grafana\_gateway\_parent\_ref](#input\_grafana\_gateway\_parent\_ref) | Gateway parentRef for the Grafana HTTPRoute (name/namespace/sectionName). | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | n/a | yes |
-| <a name="input_grafana_host"></a> [grafana\_host](#input\_grafana\_host) | The host for Grafana | `string` | n/a | yes |
-| <a name="input_grafana_pvc_size"></a> [grafana\_pvc\_size](#input\_grafana\_pvc\_size) | The size of the Grafana Persistent Volume Claim. | `string` | n/a | yes |
-| <a name="input_kube_prometheus_version"></a> [kube\_prometheus\_version](#input\_kube\_prometheus\_version) | kube-prometheus-stack Helm chart version. | `string` | n/a | yes |
-| <a name="input_loki_storage_bucket_name"></a> [loki\_storage\_bucket\_name](#input\_loki\_storage\_bucket\_name) | The name of the S3 bucket where Loki will store logs. This bucket will be created by Terraform. | `string` | n/a | yes |
-| <a name="input_loki_version"></a> [loki\_version](#input\_loki\_version) | Loki Helm chart version. | `string` | n/a | yes |
 | <a name="input_alert_manager_slack_webhook_url_web_endpoint_monitoring"></a> [alert\_manager\_slack\_webhook\_url\_web\_endpoint\_monitoring](#input\_alert\_manager\_slack\_webhook\_url\_web\_endpoint\_monitoring) | Slack Webhook URL for the Web Endpoint monitoring (blackbox exporter). Falls back to alert\_manager\_slack\_webhook\_url when empty. | `string` | `""` | no |
 | <a name="input_aws_tags"></a> [aws\_tags](#input\_aws\_tags) | Tags to apply to AWS resources. S3 bucket for Loki storage and IAM role for Loki service account. | `map(string)` | <pre>{<br/>  "ManagedBy": "Terraform"<br/>}</pre> | no |
 | <a name="input_blackbox_exporter"></a> [blackbox\_exporter](#input\_blackbox\_exporter) | Whether to install the Blackbox Exporter | `bool` | `true` | no |
 | <a name="input_blackbox_exporter_version"></a> [blackbox\_exporter\_version](#input\_blackbox\_exporter\_version) | Blackbox exporter version. | `string` | `"9.0.0"` | no |
+| <a name="input_grafana_admin_password"></a> [grafana\_admin\_password](#input\_grafana\_admin\_password) | The admin password for Grafana. | `string` | n/a | yes |
+| <a name="input_grafana_admin_user"></a> [grafana\_admin\_user](#input\_grafana\_admin\_user) | The admin user for Grafana. | `string` | n/a | yes |
 | <a name="input_grafana_auto_assign_org_id"></a> [grafana\_auto\_assign\_org\_id](#input\_grafana\_auto\_assign\_org\_id) | Default org ID for new OAuth users. 0 falls back to Grafana's default org (1). | `number` | `0` | no |
 | <a name="input_grafana_extra_dashboard_providers"></a> [grafana\_extra\_dashboard\_providers](#input\_grafana\_extra\_dashboard\_providers) | Additional dashboard providers for multi-org support. Each entry mounts a ConfigMap at /var/lib/grafana/dashboards/<name> and provisions into the specified org. | <pre>list(object({<br/>    name           = string<br/>    org_id         = number<br/>    configmap_name = string<br/>  }))</pre> | `[]` | no |
+| <a name="input_grafana_gateway_parent_ref"></a> [grafana\_gateway\_parent\_ref](#input\_grafana\_gateway\_parent\_ref) | Gateway parentRef for the Grafana HTTPRoute (name/namespace/sectionName). | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | n/a | yes |
+| <a name="input_grafana_host"></a> [grafana\_host](#input\_grafana\_host) | The host for Grafana | `string` | n/a | yes |
 | <a name="input_grafana_oauth_api_url"></a> [grafana\_oauth\_api\_url](#input\_grafana\_oauth\_api\_url) | OAuth API / userinfo URL. | `string` | `""` | no |
 | <a name="input_grafana_oauth_auth_url"></a> [grafana\_oauth\_auth\_url](#input\_grafana\_oauth\_auth\_url) | OAuth authorization URL. | `string` | `""` | no |
 | <a name="input_grafana_oauth_auto_login"></a> [grafana\_oauth\_auto\_login](#input\_grafana\_oauth\_auto\_login) | Skip the Grafana login page and redirect directly to the OAuth provider. | `bool` | `false` | no |
@@ -80,10 +76,19 @@ No requirements.
 | <a name="input_grafana_oauth_token_url"></a> [grafana\_oauth\_token\_url](#input\_grafana\_oauth\_token\_url) | OAuth token URL. | `string` | `""` | no |
 | <a name="input_grafana_oauth_use_refresh_token"></a> [grafana\_oauth\_use\_refresh\_token](#input\_grafana\_oauth\_use\_refresh\_token) | Enable refresh token usage for OAuth. | `bool` | `true` | no |
 | <a name="input_grafana_plugins"></a> [grafana\_plugins](#input\_grafana\_plugins) | List of Grafana plugins to install. | `list(string)` | `[]` | no |
+| <a name="input_grafana_pvc_size"></a> [grafana\_pvc\_size](#input\_grafana\_pvc\_size) | The size of the Grafana Persistent Volume Claim. | `string` | n/a | yes |
 | <a name="input_grafana_pvc_storage_class"></a> [grafana\_pvc\_storage\_class](#input\_grafana\_pvc\_storage\_class) | StorageClass for the Grafana PVC. Leave empty to use the cluster's default StorageClass. | `string` | `""` | no |
+| <a name="input_grafana_resources"></a> [grafana\_resources](#input\_grafana\_resources) | Resource requests and limits for the Grafana container. The default reproduces what this module previously hardcoded (500m / 2Gi on both sides). | <pre>object({<br/>    requests = object({<br/>      cpu    = string<br/>      memory = string<br/>    })<br/>    limits = object({<br/>      cpu    = string<br/>      memory = string<br/>    })<br/>  })</pre> | <pre>{<br/>  "limits": {<br/>    "cpu": "500m",<br/>    "memory": "2Gi"<br/>  },<br/>  "requests": {<br/>    "cpu": "500m",<br/>    "memory": "2Gi"<br/>  }<br/>}</pre> | no |
+| <a name="input_kube_prometheus_version"></a> [kube\_prometheus\_version](#input\_kube\_prometheus\_version) | kube-prometheus-stack Helm chart version. | `string` | n/a | yes |
+| <a name="input_loki_chunks_cache_allocated_memory_mb"></a> [loki\_chunks\_cache\_allocated\_memory\_mb](#input\_loki\_chunks\_cache\_allocated\_memory\_mb) | Memory in MB handed to the Loki chunks-cache memcached (its `-m` flag). The module derives the container memory request/limit from this as floor(x * 1.2), matching the chart's formula. Chart default is 8192; check `memcached_current_bytes` on the exporter before lowering it. | `number` | `8192` | no |
+| <a name="input_loki_chunks_cache_cpu_request"></a> [loki\_chunks\_cache\_cpu\_request](#input\_loki\_chunks\_cache\_cpu\_request) | CPU request for the Loki chunks-cache memcached container. The chart hardcodes 500m, which these caches do not come close to using. | `string` | `"500m"` | no |
+| <a name="input_loki_results_cache_allocated_memory_mb"></a> [loki\_results\_cache\_allocated\_memory\_mb](#input\_loki\_results\_cache\_allocated\_memory\_mb) | Memory in MB handed to the Loki results-cache memcached (its `-m` flag). Derived request/limit as per loki\_chunks\_cache\_allocated\_memory\_mb. Chart default is 1024. | `number` | `1024` | no |
+| <a name="input_loki_results_cache_cpu_request"></a> [loki\_results\_cache\_cpu\_request](#input\_loki\_results\_cache\_cpu\_request) | CPU request for the Loki results-cache memcached container. The chart hardcodes 500m. | `string` | `"500m"` | no |
 | <a name="input_loki_storage_bucket_access_key_id"></a> [loki\_storage\_bucket\_access\_key\_id](#input\_loki\_storage\_bucket\_access\_key\_id) | Access key ID for the S3 bucket where Loki stores logs. Used only when target\_cluster != "eks"; EKS deployments authenticate via IRSA. | `string` | `""` | no |
+| <a name="input_loki_storage_bucket_name"></a> [loki\_storage\_bucket\_name](#input\_loki\_storage\_bucket\_name) | The name of the S3 bucket where Loki will store logs. This bucket will be created by Terraform. | `string` | n/a | yes |
 | <a name="input_loki_storage_bucket_secret_access_key"></a> [loki\_storage\_bucket\_secret\_access\_key](#input\_loki\_storage\_bucket\_secret\_access\_key) | Secret access key for the S3 bucket where Loki stores logs. Used only when target\_cluster != "eks"; EKS deployments authenticate via IRSA. | `string` | `""` | no |
 | <a name="input_loki_storage_class_name"></a> [loki\_storage\_class\_name](#input\_loki\_storage\_class\_name) | StorageClass for Loki PVCs (read/write/backend persistence). Only used when target\_cluster != "eks". | `string` | `"gp2"` | no |
+| <a name="input_loki_version"></a> [loki\_version](#input\_loki\_version) | Loki Helm chart version. | `string` | n/a | yes |
 | <a name="input_oidc_provider_arn"></a> [oidc\_provider\_arn](#input\_oidc\_provider\_arn) | ARN of the OIDC provider for the EKS cluster (IRSA for the Loki service account). Leave empty for non-EKS deployments. | `string` | `""` | no |
 | <a name="input_target_cluster"></a> [target\_cluster](#input\_target\_cluster) | Target cluster type. 'eks' uses IRSA for Loki bucket access; any other value provisions Loki with static AWS credentials and a PVC-backed storage class. | `string` | `"eks"` | no |
 | <a name="input_target_namespace"></a> [target\_namespace](#input\_target\_namespace) | The namespace where the monitoring stack will be deployed. | `string` | `"monitoring"` | no |
@@ -95,6 +100,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-08-27)
+
+- :twisted_rightwards_arrows:**[PR #93](https://github.com/contiamo/terraform/pull/93)** - feat(monitoring): expose Loki cache and Grafana resource sizing
+- feat(monitoring): expose Loki cache and Grafana resource sizing<br><br>The Loki chart ships caches tuned for high-volume deployments: chunksCache<br>defaults to 8192 MB and resultsCache to 1024 MB. It derives each memcached<br>container's memory request and limit as round(allocatedMemory * 1.2) and<br>hardcodes a 500m CPU request per cache. Grafana's 500m / 2Gi was hardcoded in<br>this module's own values template.<br><br>On a small cluster that reserves roughly 13 GiB of memory requests and 1.5<br>vCPU for two caches and Grafana -- frequently more than every application<br>workload combined, and enough to stop the cluster autoscaler from ever<br>scaling down, since it measures utilisation as requests over allocatable.<br><br>Measured on the two clusters that consume this module:<br><br>  OTC  chunks 6.18 GiB stored of 8 GiB over 354 days, ~18 MiB/day<br>       results 3,910 bytes of 1 GiB, 11 items<br>       grafana 11m CPU, 390Mi<br>  EKS  chunks 2.03 GiB of 8 GiB over 5.8 days, ~350 MiB/day<br>       results 21 KB of 1 GiB, 39 items<br>       grafana 3m CPU, 341Mi<br><br>Add five variables covering both caches and Grafana. Every default reproduces<br>the value in effect today, so adopting this version changes nothing until a<br>caller opts in.<br><br>The memcached memory request is derived here rather than exposed, mirroring<br>the chart's own integer formula div (add (mul x 12) 5) 10. Setting `resources`<br>in the chart replaces the whole block, so a caller able to set `-m` and the<br>memory limit independently could pair -m 1024 with a 256Mi limit and OOMKill<br>the cache on first fill. Deriving it makes that unrepresentable.<br><br>Cache blocks are added to both the EKS and non-EKS Loki templates so the two<br>clusters stay in step. Verified the keys and the formula are unchanged in Loki<br>chart 6.23.0, 6.29.0, 6.55.0 and 7.3.0.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#93 -->
 
 ## `v1.0.1` (2026-06-23)
 

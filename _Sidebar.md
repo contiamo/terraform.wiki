@@ -176,6 +176,7 @@
         <li><a href="/contiamo/terraform/wiki/monitoring#attributes">Attributes</a></li>
         <li><a href="/contiamo/terraform/wiki/monitoring#changelog">Changelog</a>
           <ul>
+               <li><a href="/contiamo/terraform/wiki/monitoring#v110-2026-08-27">v1.1.0 (2026-08-27)</a></li>
                <li><a href="/contiamo/terraform/wiki/monitoring#v101-2026-06-23">v1.0.1 (2026-06-23)</a></li>
                <li><a href="/contiamo/terraform/wiki/monitoring#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
           </ul>

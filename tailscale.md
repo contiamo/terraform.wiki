@@ -43,14 +43,14 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_k8s_cluster_pod_cidr"></a> [k8s\_cluster\_pod\_cidr](#input\_k8s\_cluster\_pod\_cidr) | Kubernetes cluster pod CIDR | `string` | n/a | yes |
-| <a name="input_k8s_cluster_service_cidr"></a> [k8s\_cluster\_service\_cidr](#input\_k8s\_cluster\_service\_cidr) | Kubernetes cluster service CIDR | `string` | n/a | yes |
-| <a name="input_tailscale_auth_key"></a> [tailscale\_auth\_key](#input\_tailscale\_auth\_key) | Tailscale auth key | `string` | n/a | yes |
 | <a name="input_create_tailscale_auth_key_secret"></a> [create\_tailscale\_auth\_key\_secret](#input\_create\_tailscale\_auth\_key\_secret) | Determines whether to create a Kubernetes secret for the Tailscale auth key.<br/>Set to false if you've already created the secret manually | `bool` | `true` | no |
 | <a name="input_image_name"></a> [image\_name](#input\_image\_name) | Tailscale image name | `string` | `"ghcr.io/tailscale/tailscale"` | no |
 | <a name="input_image_tag"></a> [image\_tag](#input\_image\_tag) | Tailscale image tag | `string` | `"v1.34.1"` | no |
+| <a name="input_k8s_cluster_pod_cidr"></a> [k8s\_cluster\_pod\_cidr](#input\_k8s\_cluster\_pod\_cidr) | Kubernetes cluster pod CIDR | `string` | n/a | yes |
+| <a name="input_k8s_cluster_service_cidr"></a> [k8s\_cluster\_service\_cidr](#input\_k8s\_cluster\_service\_cidr) | Kubernetes cluster service CIDR | `string` | n/a | yes |
 | <a name="input_k8s_namespace"></a> [k8s\_namespace](#input\_k8s\_namespace) | Kubernetes namespace to deploy to | `string` | `"tailscale"` | no |
 | <a name="input_router_machine_name"></a> [router\_machine\_name](#input\_router\_machine\_name) | Name of the router machine. This name will be used as the pod name and will appear in your Tailscale machine list | `string` | `"tailscale-subnet-router"` | no |
+| <a name="input_tailscale_auth_key"></a> [tailscale\_auth\_key](#input\_tailscale\_auth\_key) | Tailscale auth key | `string` | n/a | yes |
 
 ## Outputs
 
