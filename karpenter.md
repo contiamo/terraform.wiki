@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "karpenter" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=karpenter/v1.2.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=karpenter/v1.3.0"
 
   # See inputs below for additional required parameters
 }
@@ -45,7 +45,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | Karpenter version. Drives the controller chart, the four CRDs, and the<br/>image tag bundled in the chart. Named `chart_version` (not `version`)<br/>because Terraform reserves `version` as a module-block meta-argument.<br/><br/>Must be one of the versions tracked in locals.tf (`supported_versions`).<br/>New versions are added automatically by the daily update-karpenter<br/>workflow, or manually via:<br/>  ./karpenter/scripts/update-karpenter.sh <new-version><br/><br/>See: https://github.com/aws/karpenter-provider-aws/releases | `string` | `"1.13.0"` | no |
+| <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | Karpenter version. Drives the controller chart, the four CRDs, and the<br/>image tag bundled in the chart. Named `chart_version` (not `version`)<br/>because Terraform reserves `version` as a module-block meta-argument.<br/><br/>Must be one of the versions tracked in locals.tf (`supported_versions`).<br/>New versions are added automatically by the daily update-karpenter<br/>workflow, or manually via:<br/>  ./karpenter/scripts/update-karpenter.sh <new-version><br/><br/>See: https://github.com/aws/karpenter-provider-aws/releases | `string` | `"1.14.1"` | no |
 | <a name="input_cluster_endpoint"></a> [cluster\_endpoint](#input\_cluster\_endpoint) | EKS API server endpoint (passed as `settings.clusterEndpoint`). | `string` | n/a | yes |
 | <a name="input_cluster_name"></a> [cluster\_name](#input\_cluster\_name) | EKS cluster name (passed to the controller as `settings.clusterName`). | `string` | n/a | yes |
 | <a name="input_extra_values"></a> [extra\_values](#input\_extra\_values) | Additional Helm values merged into the rendered values. Use for cluster-specific tweaks not exposed as first-class variables. | `any` | `{}` | no |
@@ -68,6 +68,12 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.3.0` (2026-09-07)
+
+- :twisted_rightwards_arrows:**[PR #92](https://github.com/contiamo/terraform/pull/92)** - feat(karpenter): add Karpenter 1.14.1
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#92 -->
 
 ## `v1.2.0` (2026-06-23)
 
