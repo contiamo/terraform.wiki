@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.1"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.2"
 
   # See inputs below for additional required parameters
 }
@@ -100,6 +100,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.2` (2026-09-24)
+
+- :twisted_rightwards_arrows:**[PR #97](https://github.com/contiamo/terraform/pull/97)** - fix(monitoring): bump Grafana Alloy chart to 1.12.1 (Alloy v1.19.2)
+- fix(monitoring): bump Grafana Alloy chart to 1.12.1 (Alloy v1.19.2)<br><br>Alloy v1.8.2 is built on client-go 1.32 and predates Kubernetes 1.35/1.36.<br>Chart changelog 1.0.2..1.12.1 lists no breaking changes; none of the<br>components used here (loki.source.kubernetes_events, loki.source.kubernetes,<br>discovery.kubernetes, discovery.relabel, loki.write) changed arguments.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#97 -->
 
 ## `v1.1.1` (2026-08-27)
 
