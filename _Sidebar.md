@@ -19,6 +19,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/contiamo/terraform/wiki/coder"><b>coder</b></a></summary>
+      <ul>
+        <li><a href="/contiamo/terraform/wiki/coder#usage">Usage</a></li>
+        <li><a href="/contiamo/terraform/wiki/coder#attributes">Attributes</a></li>
+        <li><a href="/contiamo/terraform/wiki/coder#changelog">Changelog</a>
+          <ul>
+               <li><a href="/contiamo/terraform/wiki/coder#v100-2026-10-01">v1.0.0 (2026-10-01)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/contiamo/terraform/wiki/datahub"><b>datahub</b></a></summary>
       <ul>
         <li><a href="/contiamo/terraform/wiki/datahub#usage">Usage</a></li>
