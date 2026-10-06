@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.2"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.3"
 
   # See inputs below for additional required parameters
 }
@@ -100,6 +100,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.3` (2026-10-06)
+
+- :twisted_rightwards_arrows:**[PR #100](https://github.com/contiamo/terraform/pull/100)** - fix(monitoring): set Alertmanager externalUrl to the public host
+- fix(monitoring): set Alertmanager externalUrl to the public host<br><br>Slack notifications linked to the in-cluster Service URL<br>(http://monitoring-stack-kube-prom-alertmanager.monitoring:9093/...)<br>because the Alertmanager CR never had externalUrl set. Both the message<br>title link and the "Silence" button use .ExternalURL, so neither<br>resolved from outside the cluster.<br><br>alertmanager.alertmanagerSpec.externalUrl now follows<br>var.alert_manager_host, mirroring what grafana.ini server.root_url<br>already does with var.grafana_host.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#100 -->
 
 ## `v1.1.2` (2026-09-24)
 
