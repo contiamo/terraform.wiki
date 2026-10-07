@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.3"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.1.4"
 
   # See inputs below for additional required parameters
 }
@@ -100,6 +100,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.4` (2026-10-07)
+
+- :twisted_rightwards_arrows:**[PR #103](https://github.com/contiamo/terraform/pull/103)** - fix(monitoring): drop dead intervals from the HeartBeat route
+- fix(monitoring): drop dead intervals from the HeartBeat route<br><br>The HeartBeat route carried group_wait 0s / group_interval 50s /<br>repeat_interval 40s for the retired Cole dead-man's-switch webhook. The<br>cole receiver is commented out and the route points at "null", so the<br>intervals do nothing, and Alertmanager >= 0.32 warns on every reload that<br>repeat_interval is below group_interval. Make it a plain<br>alertname -> null route like Watchdog.<br><br>Also drop the never-substituted environment: ENV_SLUG_PLACEHOLDER<br>annotation from the HeartBeat rule.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#103 -->
 
 ## `v1.1.3` (2026-10-06)
 
