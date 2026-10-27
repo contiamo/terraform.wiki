@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.2.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.3.0"
 
   # See inputs below for additional required parameters
 }
@@ -100,6 +100,12 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.3.0` (2026-10-27)
+
+- :twisted_rightwards_arrows:**[PR #110](https://github.com/contiamo/terraform/pull/110)** - feat(monitoring): enable Loki log deletion API on non-EKS (OTC)
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#110 -->
 
 ## `v1.2.0` (2026-10-26)
 
