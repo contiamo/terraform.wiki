@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "envoy_gateway" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.9.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.10.0"
 
   # See inputs below for additional required parameters
 }
@@ -52,7 +52,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_cert_manager_cluster_issuer"></a> [cert\_manager\_cluster\_issuer](#input\_cert\_manager\_cluster\_issuer) | Default cert-manager ClusterIssuer name for TLS certificates (can be overridden per gateway) | `string` | `"letsencrypt-production-route53"` | no |
-| <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | Envoy Gateway Helm chart version. Drives both the controller (gateway-helm)<br/>and the bundled Envoy Gateway CRDs (gateway-crds-helm). The Gateway API CRD<br/>version pin is independent and managed by the gateway-api-crds module.<br/><br/>Must be one of the versions tracked in locals.tf<br/>(chart\_version\_to\_envoy\_crds\_map). New versions are added automatically by<br/>the daily update-envoy-gateway-crds workflow, or manually via:<br/>  ./envoy-gateway/scripts/update-envoy-crds.sh <new-version><br/><br/>See the Envoy Gateway compatibility matrix:<br/>https://gateway.envoyproxy.io/news/releases/matrix/ | `string` | `"v1.9.2"` | no |
+| <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | Envoy Gateway Helm chart version. Drives both the controller (gateway-helm)<br/>and the bundled Envoy Gateway CRDs (gateway-crds-helm). The Gateway API CRD<br/>version pin is independent and managed by the gateway-api-crds module.<br/><br/>Must be one of the versions tracked in locals.tf<br/>(chart\_version\_to\_envoy\_crds\_map). New versions are added automatically by<br/>the daily update-envoy-gateway-crds workflow, or manually via:<br/>  ./envoy-gateway/scripts/update-envoy-crds.sh <new-version><br/><br/>See the Envoy Gateway compatibility matrix:<br/>https://gateway.envoyproxy.io/news/releases/matrix/ | `string` | `"v1.9.3"` | no |
 | <a name="input_dashboard_label"></a> [dashboard\_label](#input\_dashboard\_label) | Label key the Grafana sidecar watches. Default matches kube-prometheus-stack's sidecar default (`grafana_dashboard`). | `string` | `"grafana_dashboard"` | no |
 | <a name="input_dashboard_label_value"></a> [dashboard\_label\_value](#input\_dashboard\_label\_value) | Value paired with `dashboard_label`. Default matches the kube-prometheus-stack sidecar default (`1`). | `string` | `"1"` | no |
 | <a name="input_enable_grafana_dashboards"></a> [enable\_grafana\_dashboards](#input\_enable\_grafana\_dashboards) | Install the upstream Envoy Gateway Grafana dashboards as a ConfigMap in<br/>`monitoring_namespace`, labelled for kube-prometheus-stack's Grafana<br/>sidecar to pick up. Dashboards are vendored under `dashboards/` and pinned<br/>to chart\_version. Refresh with scripts/update-envoy-dashboards.sh. | `bool` | `true` | no |
@@ -76,6 +76,12 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.10.0` (2026-10-27)
+
+- :twisted_rightwards_arrows:**[PR #109](https://github.com/contiamo/terraform/pull/109)** - feat(envoy-gateway): add CRDs v1.9.3
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#109 -->
 
 ## `v1.9.0` (2026-09-29)
 
