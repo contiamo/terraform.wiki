@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "onepassword_connect" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=onepassword-connect/v1.0.1"
+  source = "git::https://github.com/contiamo/terraform.git?ref=onepassword-connect/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -45,7 +45,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | 1Password Connect Helm chart version. Drives both the Connect server and<br/>Operator images plus the bundled OnePasswordItem CRD.<br/><br/>Must be one of the versions tracked in locals.tf (chart\_version\_to\_crds\_map).<br/>New versions are added automatically by the daily<br/>update-onepassword-connect-crds workflow, or manually via:<br/>  ./onepassword-connect/scripts/update-onepassword-crds.sh <new-version><br/><br/>See the chart on GitHub:<br/>https://github.com/1Password/connect-helm-charts | `string` | `"2.4.1"` | no |
+| <a name="input_chart_version"></a> [chart\_version](#input\_chart\_version) | 1Password Connect Helm chart version. Drives both the Connect server and<br/>Operator images plus the bundled OnePasswordItem CRD.<br/><br/>Must be one of the versions tracked in locals.tf (chart\_version\_to\_crds\_map).<br/>New versions are added automatically by the daily<br/>update-onepassword-connect-crds workflow, or manually via:<br/>  ./onepassword-connect/scripts/update-onepassword-crds.sh <new-version><br/><br/>See the chart on GitHub:<br/>https://github.com/1Password/connect-helm-charts | `string` | `"2.4.3"` | no |
 | <a name="input_connect_credentials_base64"></a> [connect\_credentials\_base64](#input\_connect\_credentials\_base64) | Base64-encoded contents of the `1password-credentials.json` file that<br/>authenticates the Connect server to 1Password's cloud. Required when<br/>`install_connect_server = true`. | `string` | `null` | no |
 | <a name="input_extra_values"></a> [extra\_values](#input\_extra\_values) | Additional Helm values merged on top of the module's computed values.<br/>Use for chart-specific tuning (resources, tolerations, nodeSelector,<br/>etc.) not exposed as first-class variables. Deep-merged, so keys set by<br/>the module can still be overridden here. | `any` | `{}` | no |
 | <a name="input_gateway_name"></a> [gateway\_name](#input\_gateway\_name) | Name of the Gateway resource the HTTPRoute attaches to. Required when `host` is set. | `string` | `null` | no |
@@ -73,6 +73,12 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-11-02)
+
+- :twisted_rightwards_arrows:**[PR #106](https://github.com/contiamo/terraform/pull/106)** - feat(onepassword-connect): add CRDs 2.4.3
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#106 -->
 
 ## `v1.0.1` (2026-05-04)
 
