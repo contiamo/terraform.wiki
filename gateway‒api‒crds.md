@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "gateway_api_crds" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=gateway-api-crds/v1.2.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=gateway-api-crds/v1.2.1"
 
   # See inputs below for additional required parameters
 }
@@ -39,7 +39,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_crd_version"></a> [crd\_version](#input\_crd\_version) | Gateway API CRD version to install (must have a matching file at crds/<version>-standard-install.yaml) | `string` | `"v1.6.2"` | no |
+| <a name="input_crd_version"></a> [crd\_version](#input\_crd\_version) | Gateway API CRD version to install (must have a matching file at crds/<version>-standard-install.yaml). Must be a minor supported by the Envoy Gateway release on the cluster; see README. | `string` | `"v1.6.2"` | no |
 
 ## Outputs
 
@@ -50,6 +50,13 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.2.1` (2026-11-03)
+
+- :twisted_rightwards_arrows:**[PR #115](https://github.com/contiamo/terraform/pull/115)** - ci(gateway-api-crds): check Envoy Gateway support before proposing a CRD minor
+- ci(gateway-api-crds): check Envoy Gateway support before proposing a CRD minor<br><br>The daily workflow proposed Gateway API v1.7.0 although no Envoy Gateway<br>release is built against it yet (v1.9.x and v1.10.0-rc.1 pin v1.6.1).<br>After that PR was closed the workflow failed every day trying to push to<br>the leftover branch.<br><br>- New step reads the Gateway API pin from the latest stable Envoy<br>  Gateway release's go.mod. Unsupported minors open as a draft PR with<br>  a warning banner.<br>- Skip a version when a PR for its branch exists in any state, so a<br>  closed PR means "not this version" instead of a daily failure.<br>- PR body gains a reviewer checklist (EG support, served/storage<br>  versions, new CEL rules, safe-upgrades VAP rollback) and drops the<br>  stale "updated locals.tf" line.<br>- README and the crd_version variable document the rule.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#115 -->
 
 ## `v1.2.0` (2026-09-07)
 

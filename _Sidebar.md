@@ -129,6 +129,7 @@
         <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#attributes">Attributes</a></li>
         <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#changelog">Changelog</a>
           <ul>
+               <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#v121-2026-11-03">v1.2.1 (2026-11-03)</a></li>
                <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#v120-2026-09-07">v1.2.0 (2026-09-07)</a></li>
                <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#v110-2026-07-15">v1.1.0 (2026-07-15)</a></li>
                <li><a href="/contiamo/terraform/wiki/gateway‒api‒crds#v101-2026-05-04">v1.0.1 (2026-05-04)</a></li>
