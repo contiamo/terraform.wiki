@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.3.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.4.0"
 
   # See inputs below for additional required parameters
 }
@@ -90,6 +90,10 @@ No requirements.
 | <a name="input_loki_storage_class_name"></a> [loki\_storage\_class\_name](#input\_loki\_storage\_class\_name) | StorageClass for Loki PVCs (read/write/backend persistence). Only used when target\_cluster != "eks". | `string` | `"gp2"` | no |
 | <a name="input_loki_version"></a> [loki\_version](#input\_loki\_version) | Loki Helm chart version. | `string` | n/a | yes |
 | <a name="input_oidc_provider_arn"></a> [oidc\_provider\_arn](#input\_oidc\_provider\_arn) | ARN of the OIDC provider for the EKS cluster (IRSA for the Loki service account). Leave empty for non-EKS deployments. | `string` | `""` | no |
+| <a name="input_prometheus_resources"></a> [prometheus\_resources](#input\_prometheus\_resources) | Resource requests (and optional limits) for the Prometheus container. The default reserves roughly what Prometheus uses on our clusters (665-870 MiB, a few dozen millicores) and sets no limit, so large dashboard queries are not OOM-killed. | <pre>object({<br/>    requests = map(string)<br/>    limits   = optional(map(string), {})<br/>  })</pre> | <pre>{<br/>  "requests": {<br/>    "cpu": "100m",<br/>    "memory": "1Gi"<br/>  }<br/>}</pre> | no |
+| <a name="input_prometheus_retention"></a> [prometheus\_retention](#input\_prometheus\_retention) | How long Prometheus keeps data, in Prometheus duration format (e.g. 30d, 12w). The size-based limit from prometheus\_storage\_size\_gb applies as well; whichever is reached first wins. | `string` | `"30d"` | no |
+| <a name="input_prometheus_storage_class"></a> [prometheus\_storage\_class](#input\_prometheus\_storage\_class) | StorageClass for the Prometheus volume. Leave empty to use grafana\_pvc\_storage\_class, and if that is empty too, the cluster's default StorageClass. Clusters without a default class (OTC CCE) therefore need one of the two set. | `string` | `""` | no |
+| <a name="input_prometheus_storage_size_gb"></a> [prometheus\_storage\_size\_gb](#input\_prometheus\_storage\_size\_gb) | Size in GiB of the Prometheus volume. Prometheus also gets a size-based retention of 90% of this figure (in GB), so it deletes the oldest data before the volume fills, whatever prometheus\_retention says. 30 GiB holds about 30 days for a cluster with ~200k series. | `number` | `30` | no |
 | <a name="input_target_cluster"></a> [target\_cluster](#input\_target\_cluster) | Target cluster type. 'eks' uses IRSA for Loki bucket access; any other value provisions Loki with static AWS credentials and a PVC-backed storage class. | `string` | `"eks"` | no |
 | <a name="input_target_namespace"></a> [target\_namespace](#input\_target\_namespace) | The namespace where the monitoring stack will be deployed. | `string` | `"monitoring"` | no |
 
@@ -100,6 +104,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.4.0` (2026-11-03)
+
+- :twisted_rightwards_arrows:**[PR #112](https://github.com/contiamo/terraform/pull/112)** - feat(monitoring): persistent volume, retention and requests for Prometheus
+- feat(monitoring): persistent volume, retention and requests for Prometheus<br><br>Prometheus kept its TSDB in an emptyDir, so every restart (node<br>replacement, consolidation) lost the history. New inputs, all with<br>defaults so existing callers pick them up on a version bump:<br><br>- prometheus_storage_size_gb (30): PVC size; size-based retention at 90%<br>- prometheus_retention (30d)<br>- prometheus_storage_class (""): falls back to grafana_pvc_storage_class,<br>  then the cluster default (OTC has no default class)<br>- prometheus_resources: requests 100m / 1Gi, no limits
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#112 -->
 
 ## `v1.3.0` (2026-10-27)
 

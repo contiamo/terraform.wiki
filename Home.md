@@ -19,7 +19,7 @@ providing an overview of their functionality and the latest versions.
 | [github](/contiamo/terraform/wiki/github) | v1.0.0 |
 | [karpenter](/contiamo/terraform/wiki/karpenter) | v1.3.0 |
 | [langfuse](/contiamo/terraform/wiki/langfuse) | v1.0.0 |
-| [monitoring](/contiamo/terraform/wiki/monitoring) | v1.3.0 |
+| [monitoring](/contiamo/terraform/wiki/monitoring) | v1.4.0 |
 | [mwaa](/contiamo/terraform/wiki/mwaa) | v1.0.0 |
 | [onepass](/contiamo/terraform/wiki/onepass) | v1.0.0 |
 | [onepassword-connect](/contiamo/terraform/wiki/onepassword‒connect) | v1.1.0 |
