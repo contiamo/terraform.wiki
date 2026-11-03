@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "karpenter" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=karpenter/v1.4.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=karpenter/v1.4.1"
 
   # See inputs below for additional required parameters
 }
@@ -68,6 +68,13 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.4.1` (2026-11-03)
+
+- :twisted_rightwards_arrows:**[PR #114](https://github.com/contiamo/terraform/pull/114)** - fix(karpenter): apply every CRD the chart ships, including capacitybuffers
+- fix(karpenter): apply every CRD the chart ships, including capacitybuffers<br><br>Since 1.14 the Karpenter chart ships a fifth CRD,<br>autoscaling.x-k8s.io_capacitybuffers. The module applied a fixed list of<br>four, and Helm never installs a chart's crds/ on upgrade, so existing<br>clusters never got it. Harmless while the CapacityBuffer feature gate is<br>off, but enabling the gate would fail.<br><br>- crd_files is now derived from crds/<version>/*.yaml, so the set can<br>  differ per version. Existing keys are unchanged (no destroy/recreate).<br>- Vendor the capacitybuffers CRD for 1.14.1 and 1.15.1 (byte-identical<br>  to the chart's copy).<br>- update-karpenter.sh extracts all CRDs from the pulled chart .tgz<br>  instead of downloading a hard-coded list from GitHub.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#114 -->
 
 ## `v1.4.0` (2026-11-03)
 

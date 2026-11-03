@@ -160,11 +160,11 @@
         <li><a href="/contiamo/terraform/wiki/karpenter#attributes">Attributes</a></li>
         <li><a href="/contiamo/terraform/wiki/karpenter#changelog">Changelog</a>
           <ul>
+               <li><a href="/contiamo/terraform/wiki/karpenter#v141-2026-11-03">v1.4.1 (2026-11-03)</a></li>
                <li><a href="/contiamo/terraform/wiki/karpenter#v140-2026-11-03">v1.4.0 (2026-11-03)</a></li>
                <li><a href="/contiamo/terraform/wiki/karpenter#v130-2026-09-07">v1.3.0 (2026-09-07)</a></li>
                <li><a href="/contiamo/terraform/wiki/karpenter#v120-2026-06-23">v1.2.0 (2026-06-23)</a></li>
                <li><a href="/contiamo/terraform/wiki/karpenter#v111-2026-05-19">v1.1.1 (2026-05-19)</a></li>
-               <li><a href="/contiamo/terraform/wiki/karpenter#v110-2026-05-12">v1.1.0 (2026-05-12)</a></li>
           </ul>
         </li>
       </ul>
