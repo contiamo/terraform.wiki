@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.4.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.5.0"
 
   # See inputs below for additional required parameters
 }
@@ -84,6 +84,8 @@ No requirements.
 | <a name="input_loki_chunks_cache_cpu_request"></a> [loki\_chunks\_cache\_cpu\_request](#input\_loki\_chunks\_cache\_cpu\_request) | CPU request for the Loki chunks-cache memcached container. The chart hardcodes 500m, which these caches do not come close to using. | `string` | `"500m"` | no |
 | <a name="input_loki_results_cache_allocated_memory_mb"></a> [loki\_results\_cache\_allocated\_memory\_mb](#input\_loki\_results\_cache\_allocated\_memory\_mb) | Memory in MB handed to the Loki results-cache memcached (its `-m` flag). Derived request/limit as per loki\_chunks\_cache\_allocated\_memory\_mb. Chart default is 1024. | `number` | `1024` | no |
 | <a name="input_loki_results_cache_cpu_request"></a> [loki\_results\_cache\_cpu\_request](#input\_loki\_results\_cache\_cpu\_request) | CPU request for the Loki results-cache memcached container. The chart hardcodes 500m. | `string` | `"500m"` | no |
+| <a name="input_loki_retention_period"></a> [loki\_retention\_period](#input\_loki\_retention\_period) | How long Loki keeps logs, as a Loki duration in whole days (e.g. 730d, 365d), or 0s to keep them for ever. The compactor deletes older chunks and index tables from the bucket. The default, 730d, keeps two years. | `string` | `"730d"` | no |
+| <a name="input_loki_retention_sweep_interval"></a> [loki\_retention\_sweep\_interval](#input\_loki\_retention\_sweep\_interval) | How often the Loki compactor applies retention (compactor.apply\_retention\_interval). Each sweep reads every index table, so a short interval means many S3 calls; 0s would sweep on every 10-minute compaction cycle. | `string` | `"24h"` | no |
 | <a name="input_loki_storage_bucket_access_key_id"></a> [loki\_storage\_bucket\_access\_key\_id](#input\_loki\_storage\_bucket\_access\_key\_id) | Access key ID for the S3 bucket where Loki stores logs. Used only when target\_cluster != "eks"; EKS deployments authenticate via IRSA. | `string` | `""` | no |
 | <a name="input_loki_storage_bucket_name"></a> [loki\_storage\_bucket\_name](#input\_loki\_storage\_bucket\_name) | The name of the S3 bucket where Loki will store logs. This bucket will be created by Terraform. | `string` | n/a | yes |
 | <a name="input_loki_storage_bucket_secret_access_key"></a> [loki\_storage\_bucket\_secret\_access\_key](#input\_loki\_storage\_bucket\_secret\_access\_key) | Secret access key for the S3 bucket where Loki stores logs. Used only when target\_cluster != "eks"; EKS deployments authenticate via IRSA. | `string` | `""` | no |
@@ -104,6 +106,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.5.0` (2026-11-04)
+
+- :twisted_rightwards_arrows:**[PR #113](https://github.com/contiamo/terraform/pull/113)** - feat(monitoring): Loki retention of two years, swept once a day
+- feat(monitoring): Loki retention of two years, swept once a day<br><br>Retention has been on since v1.2.0 (for the deletion API) with<br>retention_period 0s, and the compactor applied it on every 10-minute<br>compaction cycle. Each pass walks every index table (870 on EKS, 696 on<br>OTC), which added about 150k S3 LIST and 170k GET calls a day.<br><br>- loki_retention_period (default 730d) deletes logs older than two years.<br>- loki_retention_sweep_interval (default 24h) sets<br>  compactor.apply_retention_interval.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#113 -->
 
 ## `v1.4.0` (2026-11-03)
 
