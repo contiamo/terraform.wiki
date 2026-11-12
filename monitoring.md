@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.5.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.6.0"
 
   # See inputs below for additional required parameters
 }
@@ -42,6 +42,7 @@ No requirements.
 | [helm_release.loki](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [helm_release.monitoring](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [kubernetes_config_map_v1.loki_datasource](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/config_map_v1) | resource |
+| [kubernetes_manifest.listener_set](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest) | resource |
 | [kubernetes_namespace_v1.monitoring](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1) | resource |
 | [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/region) | data source |
 
@@ -49,7 +50,7 @@ No requirements.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_alert_manager_gateway_parent_ref"></a> [alert\_manager\_gateway\_parent\_ref](#input\_alert\_manager\_gateway\_parent\_ref) | Gateway parentRef for the Alertmanager HTTPRoute (name/namespace/sectionName). | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | n/a | yes |
+| <a name="input_alert_manager_gateway_parent_ref"></a> [alert\_manager\_gateway\_parent\_ref](#input\_alert\_manager\_gateway\_parent\_ref) | Gateway parentRef for the Alertmanager HTTPRoute (name/namespace/sectionName). Required unless listener\_set is set, which replaces it. | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | `null` | no |
 | <a name="input_alert_manager_host"></a> [alert\_manager\_host](#input\_alert\_manager\_host) | The host for Alert Manager | `string` | n/a | yes |
 | <a name="input_alert_manager_slack_webhook_url"></a> [alert\_manager\_slack\_webhook\_url](#input\_alert\_manager\_slack\_webhook\_url) | The Slack Webhook URL for Alert Manager | `string` | n/a | yes |
 | <a name="input_alert_manager_slack_webhook_url_web_endpoint_monitoring"></a> [alert\_manager\_slack\_webhook\_url\_web\_endpoint\_monitoring](#input\_alert\_manager\_slack\_webhook\_url\_web\_endpoint\_monitoring) | Slack Webhook URL for the Web Endpoint monitoring (blackbox exporter). Falls back to alert\_manager\_slack\_webhook\_url when empty. | `string` | `""` | no |
@@ -60,7 +61,7 @@ No requirements.
 | <a name="input_grafana_admin_user"></a> [grafana\_admin\_user](#input\_grafana\_admin\_user) | The admin user for Grafana. | `string` | n/a | yes |
 | <a name="input_grafana_auto_assign_org_id"></a> [grafana\_auto\_assign\_org\_id](#input\_grafana\_auto\_assign\_org\_id) | Default org ID for new OAuth users. 0 falls back to Grafana's default org (1). | `number` | `0` | no |
 | <a name="input_grafana_extra_dashboard_providers"></a> [grafana\_extra\_dashboard\_providers](#input\_grafana\_extra\_dashboard\_providers) | Additional dashboard providers for multi-org support. Each entry mounts a ConfigMap at /var/lib/grafana/dashboards/<name> and provisions into the specified org. | <pre>list(object({<br/>    name           = string<br/>    org_id         = number<br/>    configmap_name = string<br/>  }))</pre> | `[]` | no |
-| <a name="input_grafana_gateway_parent_ref"></a> [grafana\_gateway\_parent\_ref](#input\_grafana\_gateway\_parent\_ref) | Gateway parentRef for the Grafana HTTPRoute (name/namespace/sectionName). | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | n/a | yes |
+| <a name="input_grafana_gateway_parent_ref"></a> [grafana\_gateway\_parent\_ref](#input\_grafana\_gateway\_parent\_ref) | Gateway parentRef for the Grafana HTTPRoute (name/namespace/sectionName). Required unless listener\_set is set, which replaces it. | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | `null` | no |
 | <a name="input_grafana_host"></a> [grafana\_host](#input\_grafana\_host) | The host for Grafana | `string` | n/a | yes |
 | <a name="input_grafana_oauth_api_url"></a> [grafana\_oauth\_api\_url](#input\_grafana\_oauth\_api\_url) | OAuth API / userinfo URL. | `string` | `""` | no |
 | <a name="input_grafana_oauth_auth_url"></a> [grafana\_oauth\_auth\_url](#input\_grafana\_oauth\_auth\_url) | OAuth authorization URL. | `string` | `""` | no |
@@ -80,6 +81,7 @@ No requirements.
 | <a name="input_grafana_pvc_storage_class"></a> [grafana\_pvc\_storage\_class](#input\_grafana\_pvc\_storage\_class) | StorageClass for the Grafana PVC. Leave empty to use the cluster's default StorageClass. | `string` | `""` | no |
 | <a name="input_grafana_resources"></a> [grafana\_resources](#input\_grafana\_resources) | Resource requests and limits for the Grafana container. The default reproduces what this module previously hardcoded (500m / 2Gi on both sides). | <pre>object({<br/>    requests = object({<br/>      cpu    = string<br/>      memory = string<br/>    })<br/>    limits = object({<br/>      cpu    = string<br/>      memory = string<br/>    })<br/>  })</pre> | <pre>{<br/>  "limits": {<br/>    "cpu": "500m",<br/>    "memory": "2Gi"<br/>  },<br/>  "requests": {<br/>    "cpu": "500m",<br/>    "memory": "2Gi"<br/>  }<br/>}</pre> | no |
 | <a name="input_kube_prometheus_version"></a> [kube\_prometheus\_version](#input\_kube\_prometheus\_version) | kube-prometheus-stack Helm chart version. | `string` | n/a | yes |
+| <a name="input_listener_set"></a> [listener\_set](#input\_listener\_set) | Serve Grafana and Alertmanager through a ListenerSet the module creates in<br/>the monitoring namespace, instead of attaching the HTTPRoutes to an existing<br/>Gateway listener. Use it when the Gateway has no listener for these hosts,<br/>such as the tailnet identity gateway (github.com/contiamo/tailnet-id-gateway),<br/>which takes per-app ListenerSets.<br/><br/>The ListenerSet attaches to gateway\_name in gateway\_namespace and has one<br/>HTTPS listener per host (sections "grafana" and "alertmanager"). cert-manager<br/>issues each host's certificate through cluster\_issuer, which must be able to<br/>validate both hosts (e.g. a Route 53 DNS-01 issuer). When set, the<br/>*\_gateway\_parent\_ref variables are ignored. Null (the default) keeps the<br/>routes on those Gateway listeners. | <pre>object({<br/>    gateway_name      = string<br/>    gateway_namespace = string<br/>    cluster_issuer    = string<br/>  })</pre> | `null` | no |
 | <a name="input_loki_chunks_cache_allocated_memory_mb"></a> [loki\_chunks\_cache\_allocated\_memory\_mb](#input\_loki\_chunks\_cache\_allocated\_memory\_mb) | Memory in MB handed to the Loki chunks-cache memcached (its `-m` flag). The module derives the container memory request/limit from this as floor(x * 1.2), matching the chart's formula. Chart default is 8192; check `memcached_current_bytes` on the exporter before lowering it. | `number` | `8192` | no |
 | <a name="input_loki_chunks_cache_cpu_request"></a> [loki\_chunks\_cache\_cpu\_request](#input\_loki\_chunks\_cache\_cpu\_request) | CPU request for the Loki chunks-cache memcached container. The chart hardcodes 500m, which these caches do not come close to using. | `string` | `"500m"` | no |
 | <a name="input_loki_results_cache_allocated_memory_mb"></a> [loki\_results\_cache\_allocated\_memory\_mb](#input\_loki\_results\_cache\_allocated\_memory\_mb) | Memory in MB handed to the Loki results-cache memcached (its `-m` flag). Derived request/limit as per loki\_chunks\_cache\_allocated\_memory\_mb. Chart default is 1024. | `number` | `1024` | no |
@@ -106,6 +108,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.6.0` (2026-11-12)
+
+- :twisted_rightwards_arrows:**[PR #118](https://github.com/contiamo/terraform/pull/118)** - feat(monitoring): optional ListenerSet for the Grafana and Alertmanager routes
+- feat(monitoring): optional ListenerSet for the Grafana and Alertmanager routes<br><br>With listener_set set, the module creates a ListenerSet in the monitoring<br>namespace with one HTTPS listener per host and attaches both HTTPRoutes to<br>it, for Gateways without a shared listener for these hosts, such as the<br>tailnet identity gateway. The *_gateway_parent_ref variables become<br>optional; with them set, the rendered values are unchanged.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#118 -->
 
 ## `v1.5.0` (2026-11-04)
 
