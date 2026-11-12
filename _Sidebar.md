@@ -95,11 +95,11 @@
         <li><a href="/contiamo/terraform/wiki/envoy‒gateway#attributes">Attributes</a></li>
         <li><a href="/contiamo/terraform/wiki/envoy‒gateway#changelog">Changelog</a>
           <ul>
+               <li><a href="/contiamo/terraform/wiki/envoy‒gateway#v1120-2026-11-12">v1.12.0 (2026-11-12)</a></li>
                <li><a href="/contiamo/terraform/wiki/envoy‒gateway#v1110-2026-11-09">v1.11.0 (2026-11-09)</a></li>
                <li><a href="/contiamo/terraform/wiki/envoy‒gateway#v1100-2026-10-27">v1.10.0 (2026-10-27)</a></li>
                <li><a href="/contiamo/terraform/wiki/envoy‒gateway#v190-2026-09-29">v1.9.0 (2026-09-29)</a></li>
                <li><a href="/contiamo/terraform/wiki/envoy‒gateway#v180-2026-09-07">v1.8.0 (2026-09-07)</a></li>
-               <li><a href="/contiamo/terraform/wiki/envoy‒gateway#v170-2026-06-23">v1.7.0 (2026-06-23)</a></li>
           </ul>
         </li>
       </ul>
