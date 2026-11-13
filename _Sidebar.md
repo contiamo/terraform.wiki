@@ -11,6 +11,7 @@
         <li><a href="/contiamo/terraform/wiki/azure‒openai#attributes">Attributes</a></li>
         <li><a href="/contiamo/terraform/wiki/azure‒openai#changelog">Changelog</a>
           <ul>
+               <li><a href="/contiamo/terraform/wiki/azure‒openai#v200-2026-11-13">v2.0.0 (2026-11-13)</a></li>
                <li><a href="/contiamo/terraform/wiki/azure‒openai#v100-2026-04-29">v1.0.0 (2026-04-29)</a></li>
           </ul>
         </li>

@@ -7,7 +7,7 @@ providing an overview of their functionality and the latest versions.
 
 | Module Name | Latest Version |
 | -- | -- |
-| [azure-openai](/contiamo/terraform/wiki/azure‒openai) | v1.0.0 |
+| [azure-openai](/contiamo/terraform/wiki/azure‒openai) | v2.0.0 |
 | [coder](/contiamo/terraform/wiki/coder) | v1.0.0 |
 | [datahub](/contiamo/terraform/wiki/datahub) | v1.0.0 |
 | [ecr-pull-helper](/contiamo/terraform/wiki/ecr‒pull‒helper) | v1.0.0 |

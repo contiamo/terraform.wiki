@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "azure_openai" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=azure-openai/v1.0.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=azure-openai/v2.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -18,14 +18,14 @@ module "azure_openai" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.3.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.47 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | >= 3.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 4.47 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -84,6 +84,13 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v2.0.0` (2026-11-13)
+
+- :twisted_rightwards_arrows:**[PR #105](https://github.com/contiamo/terraform/pull/105)** - feat(azure-openai)!: require azurerm 5
+- feat(azure-openai)!: require azurerm 5<br><br>azurerm 5.0 removes private_dns_zone_name and resource_group_name from azurerm_private_dns_zone_virtual_network_link in favour of private_dns_zone_id, and 4.x has no private_dns_zone_id, so the module cannot support both majors. project-ops consumers (bonn-netz-chatbot, ewr-mail-helper) already pin azurerm 5 and have failed tofu init against the ~> 4.47 constraint since 2026-09-07.<br><br>BREAKING CHANGE: callers must use azurerm ~> 5.0.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#105 -->
 
 ## `v1.0.0` (2026-04-29)
 
