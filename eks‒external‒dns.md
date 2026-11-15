@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "eks_external_dns" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=eks-external-dns/v1.0.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=eks-external-dns/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -49,6 +49,7 @@ No modules.
 | <a name="input_aws_partition"></a> [aws\_partition](#input\_aws\_partition) | AWS partition for the Route 53 hosted-zone ARNs (e.g. `aws`, `aws-cn`, `aws-us-gov`). | `string` | `"aws"` | no |
 | <a name="input_cluster_oidc_issuer_url"></a> [cluster\_oidc\_issuer\_url](#input\_cluster\_oidc\_issuer\_url) | The EKS cluster's OIDC issuer URL (e.g. https://oidc.eks.eu-central-1.amazonaws.com/id/XXXX). Used to build the IRSA trust policy. | `string` | n/a | yes |
 | <a name="input_enable_gateway_listener_sets"></a> [enable\_gateway\_listener\_sets](#input\_enable\_gateway\_listener\_sets) | Enable the chart's `enableGatewayListenerSets` value, which adds<br/>`--gateway-listener-sets` to external-dns. Lets a gateway-httproute whose<br/>parentRef is a Gateway API ListenerSet get a DNS record. Requires Gateway<br/>API v1.5+ CRDs in the cluster. | `bool` | `true` | no |
+| <a name="input_extra_args"></a> [extra\_args](#input\_extra\_args) | Extra command-line flags for external-dns, passed as the chart's<br/>`extraArgs`. Example: `["--gateway-label-filter=tailnet-id-gateway/in-cluster!=true"]`<br/>makes external-dns ignore Gateways carrying that label, and skip them as<br/>route parents. | `list(string)` | `[]` | no |
 | <a name="input_helm_chart_version"></a> [helm\_chart\_version](#input\_helm\_chart\_version) | Version of the external-dns Helm chart (https://kubernetes-sigs.github.io/external-dns).<br/>Chart 1.21.1 ships external-dns app v0.21.0, the first release whose binary<br/>supports `--gateway-listener-sets` (see `enable_gateway_listener_sets`). | `string` | `"1.21.1"` | no |
 | <a name="input_namespace"></a> [namespace](#input\_namespace) | Namespace the external-dns Helm release is deployed into. | `string` | `"kube-system"` | no |
 | <a name="input_oidc_provider_arn"></a> [oidc\_provider\_arn](#input\_oidc\_provider\_arn) | ARN of the EKS cluster's IAM OIDC provider. The IRSA role trusts this federated principal. | `string` | n/a | yes |
@@ -72,6 +73,13 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-11-15)
+
+- :twisted_rightwards_arrows:**[PR #121](https://github.com/contiamo/terraform/pull/121)** - feat(eks-external-dns): extra_args input for additional external-dns flags
+- feat(eks-external-dns): extra_args input for additional external-dns flags<br><br>Passes extra flags through to the chart's extraArgs, which was hard-coded<br>empty. First use: --gateway-label-filter=tailnet-id-gateway/in-cluster!=true,<br>so external-dns ignores the in-cluster Gateway of tailnet-id-gateway and does<br>not publish its ClusterIP next to the tailnet VIP.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#121 -->
 
 ## `v1.0.0` (2026-06-23)
 

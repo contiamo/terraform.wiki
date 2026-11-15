@@ -11,7 +11,7 @@ providing an overview of their functionality and the latest versions.
 | [coder](/contiamo/terraform/wiki/coder) | v1.0.0 |
 | [datahub](/contiamo/terraform/wiki/datahub) | v1.0.0 |
 | [ecr-pull-helper](/contiamo/terraform/wiki/ecr‒pull‒helper) | v1.0.0 |
-| [eks-external-dns](/contiamo/terraform/wiki/eks‒external‒dns) | v1.0.0 |
+| [eks-external-dns](/contiamo/terraform/wiki/eks‒external‒dns) | v1.1.0 |
 | [elasticsearch](/contiamo/terraform/wiki/elasticsearch) | v1.0.0 |
 | [envoy-gateway](/contiamo/terraform/wiki/envoy‒gateway) | v1.12.0 |
 | [external-dns](/contiamo/terraform/wiki/external‒dns) | v2.0.0 |

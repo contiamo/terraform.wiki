@@ -68,6 +68,7 @@
         <li><a href="/contiamo/terraform/wiki/eks‒external‒dns#attributes">Attributes</a></li>
         <li><a href="/contiamo/terraform/wiki/eks‒external‒dns#changelog">Changelog</a>
           <ul>
+               <li><a href="/contiamo/terraform/wiki/eks‒external‒dns#v110-2026-11-15">v1.1.0 (2026-11-15)</a></li>
                <li><a href="/contiamo/terraform/wiki/eks‒external‒dns#v100-2026-06-23">v1.0.0 (2026-06-23)</a></li>
           </ul>
         </li>
