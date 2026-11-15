@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "envoy_gateway" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.12.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=envoy-gateway/v1.12.1"
 
   # See inputs below for additional required parameters
 }
@@ -77,6 +77,12 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.12.1` (2026-11-15)
+
+- :twisted_rightwards_arrows:**[PR #122](https://github.com/contiamo/terraform/pull/122)** - fix(envoy-gateway): keep external-dns off the HTTPS redirect route, which published the listener wildcards
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#122 -->
 
 ## `v1.12.0` (2026-11-12)
 
