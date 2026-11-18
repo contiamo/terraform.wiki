@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.6.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.6.1"
 
   # See inputs below for additional required parameters
 }
@@ -39,6 +39,7 @@ No requirements.
 | [aws_s3_bucket.loki_storage](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket) | resource |
 | [helm_release.blackbox_exporter](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [helm_release.grafana_alloy](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
+| [helm_release.grafana_alloy_logs](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [helm_release.loki](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [helm_release.monitoring](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
 | [kubernetes_config_map_v1.loki_datasource](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/config_map_v1) | resource |
@@ -108,6 +109,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.6.1` (2026-11-18)
+
+- :twisted_rightwards_arrows:**[PR #123](https://github.com/contiamo/terraform/pull/123)** - fix(monitoring): ship pod logs from node files so short-lived pods are not lost
+- fix(monitoring): ship pod logs from node files so short-lived pods are not lost<br><br>alloy-v1 streamed pod logs through the Kubernetes API and kept only<br>Pending/Running pods as targets. Pods that finished within a second or<br>two were often gone from the target list before Alloy started reading<br>them: over 7 days on EKS, 46% of ctmo-go notion runs and 38% of<br>slack-notify runs left no logs in Loki.<br><br>Pod logs now come from a new alloy-logs DaemonSet that tails the<br>kubelet's files under /var/log/pods on its own node, with no phase<br>filter. The files hold a container's output from its first byte until<br>the pod object is deleted. Stream labels stay the same except job,<br>which becomes loki.source.file.pods. Read positions live on a hostPath<br>so a restarted pod does not re-ship its files.<br><br>alloy-v1 keeps shipping cluster events only, as a single replica, so<br>each event is shipped once. It waits for the DaemonSet, so the switch<br>overlaps instead of leaving a gap.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#123 -->
 
 ## `v1.6.0` (2026-11-12)
 
