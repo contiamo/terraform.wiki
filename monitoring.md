@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.6.1"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.6.2"
 
   # See inputs below for additional required parameters
 }
@@ -109,6 +109,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.6.2` (2026-11-18)
+
+- :twisted_rightwards_arrows:**[PR #124](https://github.com/contiamo/terraform/pull/124)** - fix(monitoring): give alloy-logs node-critical priority so it schedules on full nodes
+- fix(monitoring): give alloy-logs node-critical priority so it schedules on full nodes<br><br>On EKS three alloy-logs pods stayed Pending on nodes that were already<br>full (pod count or memory), and the helm release timed out. Without a<br>priority class the pods could not preempt anything.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#124 -->
 
 ## `v1.6.1` (2026-11-18)
 
