@@ -17,7 +17,7 @@ providing an overview of their functionality and the latest versions.
 | [external-dns](/contiamo/terraform/wiki/external‒dns) | v2.0.0 |
 | [gateway-api-crds](/contiamo/terraform/wiki/gateway‒api‒crds) | v1.2.1 |
 | [github](/contiamo/terraform/wiki/github) | v1.0.0 |
-| [karpenter](/contiamo/terraform/wiki/karpenter) | v1.5.0 |
+| [karpenter](/contiamo/terraform/wiki/karpenter) | v1.6.0 |
 | [langfuse](/contiamo/terraform/wiki/langfuse) | v1.0.0 |
 | [monitoring](/contiamo/terraform/wiki/monitoring) | v1.6.2 |
 | [mwaa](/contiamo/terraform/wiki/mwaa) | v1.0.0 |
