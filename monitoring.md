@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.6.2"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.7.0"
 
   # See inputs below for additional required parameters
 }
@@ -64,6 +64,7 @@ No requirements.
 | <a name="input_grafana_extra_dashboard_providers"></a> [grafana\_extra\_dashboard\_providers](#input\_grafana\_extra\_dashboard\_providers) | Additional dashboard providers for multi-org support. Each entry mounts a ConfigMap at /var/lib/grafana/dashboards/<name> and provisions into the specified org. | <pre>list(object({<br/>    name           = string<br/>    org_id         = number<br/>    configmap_name = string<br/>  }))</pre> | `[]` | no |
 | <a name="input_grafana_gateway_parent_ref"></a> [grafana\_gateway\_parent\_ref](#input\_grafana\_gateway\_parent\_ref) | Gateway parentRef for the Grafana HTTPRoute (name/namespace/sectionName). Required unless listener\_set is set, which replaces it. | <pre>object({<br/>    name         = string<br/>    namespace    = string<br/>    section_name = string<br/>  })</pre> | `null` | no |
 | <a name="input_grafana_host"></a> [grafana\_host](#input\_grafana\_host) | The host for Grafana | `string` | n/a | yes |
+| <a name="input_grafana_image_tag"></a> [grafana\_image\_tag](#input\_grafana\_image\_tag) | Grafana image tag (docker.io/grafana/grafana), overriding the one the<br/>kube-prometheus-stack chart's bundled Grafana chart pins. Use it to take a<br/>Grafana patch or security release before a chart ships it, for example<br/>"13.2.8". Null (default) keeps the chart's tag. Remove the override once<br/>kube\_prometheus\_version bundles that Grafana version or newer. | `string` | `null` | no |
 | <a name="input_grafana_oauth_api_url"></a> [grafana\_oauth\_api\_url](#input\_grafana\_oauth\_api\_url) | OAuth API / userinfo URL. | `string` | `""` | no |
 | <a name="input_grafana_oauth_auth_url"></a> [grafana\_oauth\_auth\_url](#input\_grafana\_oauth\_auth\_url) | OAuth authorization URL. | `string` | `""` | no |
 | <a name="input_grafana_oauth_auto_login"></a> [grafana\_oauth\_auto\_login](#input\_grafana\_oauth\_auto\_login) | Skip the Grafana login page and redirect directly to the OAuth provider. | `bool` | `false` | no |
@@ -85,6 +86,7 @@ No requirements.
 | <a name="input_listener_set"></a> [listener\_set](#input\_listener\_set) | Serve Grafana and Alertmanager through a ListenerSet the module creates in<br/>the monitoring namespace, instead of attaching the HTTPRoutes to an existing<br/>Gateway listener. Use it when the Gateway has no listener for these hosts,<br/>such as the tailnet identity gateway (github.com/contiamo/tailnet-id-gateway),<br/>which takes per-app ListenerSets.<br/><br/>The ListenerSet attaches to gateway\_name in gateway\_namespace and has one<br/>HTTPS listener per host (sections "grafana" and "alertmanager"). cert-manager<br/>issues each host's certificate through cluster\_issuer, which must be able to<br/>validate both hosts (e.g. a Route 53 DNS-01 issuer). When set, the<br/>*\_gateway\_parent\_ref variables are ignored. Null (the default) keeps the<br/>routes on those Gateway listeners. | <pre>object({<br/>    gateway_name      = string<br/>    gateway_namespace = string<br/>    cluster_issuer    = string<br/>  })</pre> | `null` | no |
 | <a name="input_loki_chunks_cache_allocated_memory_mb"></a> [loki\_chunks\_cache\_allocated\_memory\_mb](#input\_loki\_chunks\_cache\_allocated\_memory\_mb) | Memory in MB handed to the Loki chunks-cache memcached (its `-m` flag). The module derives the container memory request/limit from this as floor(x * 1.2), matching the chart's formula. Chart default is 8192; check `memcached_current_bytes` on the exporter before lowering it. | `number` | `8192` | no |
 | <a name="input_loki_chunks_cache_cpu_request"></a> [loki\_chunks\_cache\_cpu\_request](#input\_loki\_chunks\_cache\_cpu\_request) | CPU request for the Loki chunks-cache memcached container. The chart hardcodes 500m, which these caches do not come close to using. | `string` | `"500m"` | no |
+| <a name="input_loki_image_tag"></a> [loki\_image\_tag](#input\_loki\_image\_tag) | Loki image tag (docker.io/grafana/loki), overriding the chart's appVersion.<br/>Use it to take a Loki patch release before a chart ships it, for example<br/>"3.6.23". Null (default) keeps the chart's tag. Remove the override once<br/>loki\_version ships that Loki version or newer. | `string` | `null` | no |
 | <a name="input_loki_results_cache_allocated_memory_mb"></a> [loki\_results\_cache\_allocated\_memory\_mb](#input\_loki\_results\_cache\_allocated\_memory\_mb) | Memory in MB handed to the Loki results-cache memcached (its `-m` flag). Derived request/limit as per loki\_chunks\_cache\_allocated\_memory\_mb. Chart default is 1024. | `number` | `1024` | no |
 | <a name="input_loki_results_cache_cpu_request"></a> [loki\_results\_cache\_cpu\_request](#input\_loki\_results\_cache\_cpu\_request) | CPU request for the Loki results-cache memcached container. The chart hardcodes 500m. | `string` | `"500m"` | no |
 | <a name="input_loki_retention_period"></a> [loki\_retention\_period](#input\_loki\_retention\_period) | How long Loki keeps logs, as a Loki duration in whole days (e.g. 730d, 365d), or 0s to keep them for ever. The compactor deletes older chunks and index tables from the bucket. The default, 730d, keeps two years. | `string` | `"730d"` | no |
@@ -109,6 +111,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.7.0` (2026-12-09)
+
+- :twisted_rightwards_arrows:**[PR #128](https://github.com/contiamo/terraform/pull/128)** - feat(monitoring): optional grafana_image_tag and loki_image_tag overrides
+- feat(monitoring): optional grafana_image_tag and loki_image_tag overrides<br><br>Lets callers take a Grafana or Loki patch release before a chart bundles it<br>(Grafana 13.2.8 security release on kube-prometheus-stack 92.0.0, Loki<br>3.6.23 on chart 7.x). Unset, the inputs add nothing to the Helm values, so<br>existing callers see no plan change.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#128 -->
 
 ## `v1.6.2` (2026-11-18)
 
