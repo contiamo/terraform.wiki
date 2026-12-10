@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.7.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.7.1"
 
   # See inputs below for additional required parameters
 }
@@ -111,6 +111,12 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.7.1` (2026-12-10)
+
+- :twisted_rightwards_arrows:**[PR #130](https://github.com/contiamo/terraform/pull/130)** - fix(monitoring): give the Loki release a 15 min Helm timeout
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#130 -->
 
 ## `v1.7.0` (2026-12-09)
 
