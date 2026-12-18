@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.7.1"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.8.0"
 
   # See inputs below for additional required parameters
 }
@@ -111,6 +111,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.8.0` (2026-12-18)
+
+- :twisted_rightwards_arrows:**[PR #134](https://github.com/contiamo/terraform/pull/134)** - feat(monitoring): stop reading Secrets across the cluster
+- feat(monitoring): stop reading Secrets across the cluster<br><br>Grafana's sidecars watch only the stack's namespace, the Loki rules sidecar is off, Alloy gets narrow rules and kube-state-metrics skips Secrets. Dashboards in other namespaces, loki_rule ConfigMaps and kube_secret_* metrics are no longer picked up.
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#134 -->
 
 ## `v1.7.1` (2026-12-10)
 
