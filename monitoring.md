@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "monitoring" {
-  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.8.0"
+  source = "git::https://github.com/contiamo/terraform.git?ref=monitoring/v1.9.0"
 
   # See inputs below for additional required parameters
 }
@@ -111,6 +111,13 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.9.0` (2026-12-18)
+
+- :twisted_rightwards_arrows:**[PR #135](https://github.com/contiamo/terraform/pull/135)** - feat(monitoring): ship connections blocked by network policies to Loki on EKS
+- feat(monitoring): ship connections blocked by network policies to Loki on EKS<br><br>The VPC CNI node agent writes blocked connections to a file on the node<br>instead of its container output, so the alloy-logs pod pipeline never<br>sees them. alloy-logs now also tails that file on EKS and keeps only the<br>DENY lines, under job="network-policy-agent".
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:contiamo/terraform#135 -->
 
 ## `v1.8.0` (2026-12-18)
 
